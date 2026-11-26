@@ -4,68 +4,9 @@ import { useState, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import styles from './FeaturedCollection.module.css'
 import ProductCard from '../products/ProductCard'
+import Link from 'next/link'
 
-type Category = 'women' | 'men'
-
-type Product = {
-  id: number
-  name: string
-  price: number
-  image: string
-  category: Category
-  label: string
-}
-
-const products: Product[] = [
-  {
-    id: 1,
-    name: 'Elegance Heel',
-    price: 289,
-    image: '/images/products/vitrin/vitin.webp',
-    category: 'women',
-    label: 'NEW ARRIVAL',
-  },
-  {
-    id: 2,
-    name: 'Classic Leather',
-    price: 349,
-    image: '/images/products/vitrin/leather.webp',
-    category: 'women',
-    label: 'BESTSELLER',
-  },
-  {
-    id: 3,
-    name: 'Modern Silhouette',
-    price: 259,
-    image: '/images/products/vitrin/modern.webp',
-    category: 'women',
-    label: 'LIMITED',
-  },
-  {
-    id: 4,
-    name: 'Classic Oxford',
-    price: 329,
-    image: '/images/products/vitrin/oxford.webp',
-    category: 'men',
-    label: 'NEW ARRIVAL',
-  },
-  {
-    id: 5,
-    name: 'Urban Leather',
-    price: 299,
-    image: '/images/products/vitrin/boots.webp',
-    category: 'men',
-    label: 'BESTSELLER',
-  },
-  {
-    id: 6,
-    name: 'Essential Derby',
-    price: 279,
-    image: '/images/products/vitrin/green.webp',
-    category: 'men',
-    label: 'LIMITED',
-  },
-]
+import { products, type Category } from '../../data/products'
 
 export default function FeaturedCollection() {
   const [category, setCategory] = useState<Category>('women')
@@ -118,10 +59,10 @@ export default function FeaturedCollection() {
           </h2>
         </div>
 
-        <button className={styles.viewAll}>
+        <Link href="/catalog" className={styles.viewAll}>
           VIEW ALL
           <span>↗</span>
-        </button>
+        </Link>
       </div>
 
       <div className={styles.categories}>

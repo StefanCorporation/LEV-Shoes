@@ -1,11 +1,8 @@
 import Image from 'next/image'
 import styles from './ProductCard.module.css'
+import type { Product } from '../../data/products'
 
-type ProductCardProps = {
-  name: string
-  price: number
-  image: string
-  label: string
+type ProductCardProps = Product & {
   featured?: boolean
 }
 

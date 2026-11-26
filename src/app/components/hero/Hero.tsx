@@ -88,8 +88,8 @@ export default function Hero() {
       .to(
         flash,
         {
-          opacity: 0.95,
-          duration: 0.15,
+          opacity: 0.6,
+          duration: 0.2,
         },
         '<0.1',
       )
@@ -275,6 +275,19 @@ export default function Hero() {
           priority
           sizes="100vw"
           className={styles.backgroundImage}
+        />
+      </div>
+
+      <div className={styles.smokeAtmosphere}>
+        <video
+          className={styles.smokeVideo}
+          src="/videos/hero/smoke5.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
         />
       </div>
 

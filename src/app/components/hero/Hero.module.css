@@ -518,10 +518,11 @@
   pointer-events: none;
   border-radius: 90%;
   background: radial-gradient(
-    circle,
-    rgba(229, 193, 142, 0.65) 0%,
-    rgba(198, 155, 96, 0.3) 35%,
-    transparent 70%
+    ellipse at center,
+    rgba(255, 245, 225, 0.35) 0%,
+    rgba(255, 235, 195, 0.22) 25%,
+    rgba(198, 155, 96, 0.08) 50%,
+    transparent 75%
   );
   filter: blur(35px);
   opacity: 0;
@@ -531,17 +532,47 @@
 .revealFlash {
   position: absolute;
   z-index: 4;
-  inset: 0;
+  inset: -25% -35%;
   pointer-events: none;
+  border-radius: 50%;
+
   background: radial-gradient(
-    circle,
-    rgba(255, 235, 195, 0.85) 0%,
-    rgba(198, 155, 96, 0.35) 35%,
-    transparent 70%
+    ellipse at center,
+    rgba(255, 245, 225, 0.9) 0%,
+    rgba(255, 235, 195, 0.65) 25%,
+    rgba(198, 155, 96, 0.25) 50%,
+    transparent 75%
   );
+
   opacity: 0;
 }
 
+/* --------------------------------
+   CINEMATIC SMOKE
+--------------------------------- */
+
+.smokeAtmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.smokeVideo {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  mix-blend-mode: screen;
+  opacity: 0.15;
+  pointer-events: none;
+}
 /* --------------------------------
    RESPONSIVE
 --------------------------------- */
