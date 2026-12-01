@@ -5,6 +5,7 @@ import Preloader from './components/preloader/Preloader'
 import BrandStory from './components/brand-story/BrandStory'
 import BrandVision from './components/brand-vision/BrandVision'
 import BrandCutting from './components/brand-cutting/BrandCutting'
+import ShoeAssembly from './components/shoe-assembly/ShoeAssembly'
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <BrandStory />
       <BrandVision />
       <BrandCutting />
+      <ShoeAssembly />
     </main>
   )
 }

@@ -99,6 +99,7 @@
   overflow: hidden;
   background: #e9e1d7;
   transition: box-shadow 0.45s ease;
+  isolation: isolate;
 }
 
 .card:hover .imageWrapper {
@@ -481,6 +482,7 @@
   padding: 25px;
   background: rgba(20, 13, 10, 0.75);
   backdrop-filter: blur(8px);
+  animation: modalFadeIn 0.45s ease both;
 }
 
 .modal {
@@ -614,4 +616,116 @@
   background: #241817;
   border-color: #241817;
   color: #f3eee7;
+}
+
+/* ATELIER REVEAL */
+
+.productImage {
+  opacity: 1;
+  transition:
+    opacity 0.65s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hoverImage {
+  object-fit: contain;
+  padding: 12%;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.65s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .productImage {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.card:hover .hoverImage {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* SOFT ATELIER LIGHT */
+
+.imageWrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 224, 181, 0.28),
+    rgba(255, 224, 181, 0.08) 35%,
+    transparent 70%
+  );
+  transition: opacity 0.7s ease;
+}
+
+.card:hover .imageWrapper::after {
+  opacity: 1;
+}
+
+/* CINEMATIC MODAL ANIMATION */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* CUSTOM DISCOVER CURSOR */
+
+.customCursor {
+  position: absolute;
+  z-index: 5;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(36, 24, 23, 0.72);
+  color: #f3eee7;
+  font-size: 9px;
+  letter-spacing: 2px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(5px);
+  animation: cursorAppear 0.25s ease both;
+}
+
+@keyframes cursorAppear {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (hover: none) {
+  .customCursor {
+    display: none;
+  }
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import SmoothScroll from './components/smooth-scroll/SmoothScroll'
+import 'lenis/dist/lenis.css'
 import {
   Cormorant_Garamond,
   Noto_Sans_Georgian,
@@ -40,6 +42,7 @@ export default function RootLayout({
       <body
         className={`${displayFont.variable} ${georgianSans.variable} ${georgianSerif.variable}`}
       >
+        <SmoothScroll />
         {children}
       </body>
     </html>

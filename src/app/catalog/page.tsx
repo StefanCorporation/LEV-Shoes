@@ -28,13 +28,17 @@ export default function CatalogPage() {
         cards,
         {
           autoAlpha: 0,
-          y: 35,
+          y: 45,
+          scale: 0.97,
+          filter: 'blur(6px)',
         },
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.8,
-          stagger: 0.12,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: 1,
+          stagger: 0.16,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: gridRef.current,
@@ -128,25 +132,13 @@ export default function CatalogPage() {
                 key={product.id}
                 className={`${styles.card} product-card`}
               >
-                <div className={styles.imageWrapper}>
-                  <span className={styles.label}>{product.label}</span>
-
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 768px) 90vw, 33vw"
-                    className={styles.productImage}
-                  />
-
-                  <button
-                    onClick={() => setSelectedProduct(product)}
-                    className={styles.quickView}
-                  >
-                    QUICK VIEW
-                    <span>↗</span>
-                  </button>
-                </div>
+                <ProductImage
+                  product={product}
+                  onQuickView={() => {
+                    setSelectedProduct(product)
+                    setSelectedSize(null)
+                  }}
+                />
 
                 <div className={styles.productInfo}>
                   <div>
@@ -218,7 +210,19 @@ export default function CatalogPage() {
                 ))}
               </div>
 
-              <button className={styles.addToCart}>
+              <button
+                className={styles.addToCart}
+                onClick={() => {
+                  if (!selectedSize) {
+                    alert('Please select a size first.')
+                    return
+                  }
+
+                  alert(
+                    `${selectedProduct.name} — size ${selectedSize} added to bag.`,
+                  )
+                }}
+              >
                 ADD TO BAG
                 <span>↗</span>
               </button>
@@ -227,5 +231,67 @@ export default function CatalogPage() {
         </div>
       )}
     </main>
+  )
+}
+
+function ProductImage({
+  product,
+  onQuickView,
+}: {
+  product: Product
+  onQuickView: () => void
+}) {
+  const [position, setPosition] = useState({ x: 0, y: 0 })
+  const [visible, setVisible] = useState(false)
+
+  return (
+    <div
+      className={styles.imageWrapper}
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
+      onMouseMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect()
+
+        setPosition({
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top,
+        })
+      }}
+    >
+      <span className={styles.label}>{product.label}</span>
+
+      <Image
+        src={product.image}
+        alt={product.name}
+        fill
+        sizes="(max-width: 768px) 90vw, 33vw"
+        className={styles.productImage}
+      />
+
+      <Image
+        src={product.hoverImage}
+        alt={`${product.name} — alternate view`}
+        fill
+        sizes="(max-width: 600px) 45vw, 35vw"
+        className={styles.hoverImage}
+      />
+
+      {visible && (
+        <div
+          className={styles.customCursor}
+          style={{
+            left: position.x,
+            top: position.y,
+          }}
+        >
+          DISCOVER
+        </div>
+      )}
+
+      <button onClick={onQuickView} className={styles.quickView}>
+        QUICK VIEW
+        <span>↗</span>
+      </button>
+    </div>
   )
 }

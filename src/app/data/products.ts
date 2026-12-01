@@ -7,6 +7,7 @@ export type Product = {
   sku: string
   price: number
   image: string
+  hoverImage: string
   category: Category
   label: 'NEW ARRIVAL' | 'BESTSELLER' | 'LIMITED'
   sizes: number[]
@@ -21,6 +22,7 @@ export const products: Product[] = [
     sku: 'LEV-W-001',
     price: 289,
     image: '/images/products/vitrin/vitin.webp',
+    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'women',
     label: 'NEW ARRIVAL',
     sizes: [36, 37, 38, 39, 40],
@@ -33,6 +35,7 @@ export const products: Product[] = [
     sku: 'LEV-W-002',
     price: 349,
     image: '/images/products/vitrin/leather.webp',
+    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'women',
     label: 'BESTSELLER',
     sizes: [36, 37, 38, 39],
@@ -45,6 +48,7 @@ export const products: Product[] = [
     sku: 'LEV-W-003',
     price: 259,
     image: '/images/products/vitrin/modern.webp',
+    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'women',
     label: 'LIMITED',
     sizes: [37, 38, 39, 40],
@@ -57,6 +61,7 @@ export const products: Product[] = [
     sku: 'LEV-M-001',
     price: 329,
     image: '/images/products/vitrin/oxford.webp',
+    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'men',
     label: 'NEW ARRIVAL',
     sizes: [40, 41, 42, 43, 44],
@@ -69,6 +74,7 @@ export const products: Product[] = [
     sku: 'LEV-M-002',
     price: 299,
     image: '/images/products/vitrin/boots.webp',
+    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'men',
     label: 'BESTSELLER',
     sizes: [40, 41, 42, 43],
@@ -81,6 +87,7 @@ export const products: Product[] = [
     sku: 'LEV-M-003',
     price: 279,
     image: '/images/products/vitrin/green.webp',
+    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'men',
     label: 'LIMITED',
     sizes: [41, 42, 43, 44],
