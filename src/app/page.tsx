@@ -6,6 +6,7 @@ import BrandStory from './components/brand-story/BrandStory'
 import BrandVision from './components/brand-vision/BrandVision'
 import BrandCutting from './components/brand-cutting/BrandCutting'
 import ShoeAssembly from './components/shoe-assembly/ShoeAssembly'
+import PromoFilm from './components/promo-film/PromoFilm'
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <BrandVision />
       <BrandCutting />
       <ShoeAssembly />
+      <PromoFilm />
     </main>
   )
 }
