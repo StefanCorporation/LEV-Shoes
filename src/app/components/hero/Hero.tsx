@@ -162,7 +162,12 @@ export default function Hero() {
     }, hero)
 
     // Запускаем вступительную анимацию после Preloader
+    let introStarted = false
+
     const startIntro = () => {
+      if (introStarted) return
+      introStarted = true
+
       ctx.add(() => {
         const intro = gsap.timeline({
           defaults: { ease: 'power3.out' },
@@ -195,6 +200,8 @@ export default function Hero() {
     }
 
     window.addEventListener('loadingComplete', startIntro, { once: true })
+
+    const introFallback = window.setTimeout(startIntro, 4000)
 
     // Анимация Hero при прокрутке
     const mm = gsap.matchMedia()
@@ -259,6 +266,7 @@ export default function Hero() {
 
     return () => {
       window.removeEventListener('loadingComplete', startIntro)
+      window.clearTimeout(introFallback)
       mm.revert()
       ctx.revert()
     }

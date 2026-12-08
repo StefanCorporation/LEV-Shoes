@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import SmoothScroll from './components/smooth-scroll/SmoothScroll'
 import 'lenis/dist/lenis.css'
 import {
@@ -8,6 +8,13 @@ import {
 } from 'next/font/google'
 
 import './globals.css'
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover', // чтобы работать с вырезами iPhone через env(safe-area-inset-*)
+  themeColor: '#f7f3eb', // цвет адресной строки на мобильных
+}
 
 const displayFont = Cormorant_Garamond({
   subsets: ['latin'],

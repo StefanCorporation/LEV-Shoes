@@ -7,12 +7,11 @@ export default function Preloader() {
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    const timer = window.setTimeout(() => {
       setVisible(false)
-      window.dispatchEvent(new Event('loadingComplete'))
     }, 3000)
 
-    return () => clearTimeout(timer)
+    return () => window.clearTimeout(timer)
   }, [])
 
   if (!visible) return null

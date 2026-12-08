@@ -18,6 +18,10 @@
 
   --container-width: 1440px;
   --page-padding: clamp(20px, 5vw, 80px);
+
+  --screen-h: 100vh;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 * {
@@ -28,13 +32,19 @@
 
 html {
   scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   background: var(--color-silk);
   color: var(--color-espresso);
   font-family: var(--font-body), sans-serif;
-  overflow-x: hidden;
+  min-height: 100svh;
+  overflow-x: hidden; /* запасной вариант для старых браузеров */
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -55,4 +65,20 @@ video {
 ::selection {
   background: var(--color-wine);
   color: var(--color-silk);
+}
+
+@supports (height: 100svh) {
+  :root {
+    --screen-h: 100svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
