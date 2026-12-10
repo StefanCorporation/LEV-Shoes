@@ -146,3 +146,94 @@
     opacity: 0.9;
   }
 }
+
+@media (max-width: 768px) {
+  .collection {
+    min-height: 100svh;
+    padding: 100px 7%;
+  }
+
+  .shoePanel::before {
+    width: 360px;
+    height: 360px;
+    filter: blur(18px);
+    opacity: 0.7;
+  }
+
+  .backgroundImage {
+    transform: scale(1.08);
+    will-change: auto;
+  }
+
+  .backgroundImage::after {
+    backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .shoeImage {
+    width: 75%;
+    right: -12%;
+  }
+
+  .lightRays {
+    width: 500px;
+    height: 500px;
+    filter: none;
+    opacity: 0.3;
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .shoePanel::before {
+    display: none;
+  }
+
+  .lightRays {
+    display: none;
+  }
+
+  .backgroundImage::after {
+    backdrop-filter: none;
+  }
+
+  .backgroundImage {
+    will-change: auto;
+  }
+
+  .shoeImage {
+    will-change: auto;
+  }
+}
+
+/* === MOBILE PERFORMANCE === */
+@media (max-width: 768px) {
+  .collection {
+    min-height: 100svh;
+    padding: 100px 7%;
+    /* убираем всё лишнее */
+  }
+
+  .backgroundImage {
+    transform: none !important; /* убираем scale */
+    will-change: auto !important;
+    filter: none !important;
+  }
+
+  .backgroundImage::after {
+    backdrop-filter: none !important;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .shoePanel::before,
+  .lightRays {
+    display: none !important; /* полностью выключаем */
+  }
+
+  .shoeImage {
+    width: 78%;
+    right: -14%;
+    will-change: transform; /* только на обуви */
+    transform: translateZ(0); /* форсируем слой */
+  }
+}

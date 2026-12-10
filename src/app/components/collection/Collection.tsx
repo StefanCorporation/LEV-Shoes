@@ -14,82 +14,126 @@ export default function Collection() {
 
   useLayoutEffect(() => {
     const section = collectionRef.current
-
     if (!section) return
 
+    const mm = gsap.matchMedia()
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        section,
+      mm.add(
         {
-          clipPath: 'inset(12% 8% 0% 8% round 18px)',
-          y: 80,
-          scale: 0.96,
+          isMobile: '(max-width: 768px)',
+          isDesktop: '(min-width: 769px)',
         },
-        {
-          clipPath: 'inset(0% 0% 0% 0% round 0px)',
-          y: 0,
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 90%',
-            end: 'top 25%',
-            scrub: 1,
-          },
-        },
-      )
+        (context) => {
+          const isMobile = context.conditions?.isMobile
+          const shoeImage = section.querySelector(`.${styles.shoeImage}`)
+          const background = section.querySelector(`.${styles.backgroundImage}`)
 
-      const shoeImage = section.querySelector(`.${styles.shoeImage}`)
+          // === MOBILE ===
+          if (isMobile) {
+            // Лёгкое появление секции
+            gsap.fromTo(
+              section,
+              { autoAlpha: 0, y: 40 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: section,
+                  start: 'top 92%',
+                  end: 'top 55%',
+                  scrub: true, // true вместо 1 — легче
+                },
+              },
+            )
 
-      if (shoeImage) {
-        const shoeAnimation = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1,
-          },
-        })
+            // Движение обуви — короче и проще
+            if (shoeImage) {
+              gsap.fromTo(
+                shoeImage,
+                { x: '12%', scale: 0.97 },
+                {
+                  x: 0,
+                  scale: 1,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: section,
+                    start: 'top 85%',
+                    end: 'top 30%',
+                    scrub: true,
+                  },
+                },
+              )
+            }
 
-        shoeAnimation
-          .fromTo(
-            shoeImage,
+            // Фон на мобиле вообще не анимируем
+            return
+          }
+
+          // === DESKTOP (оставляем как было, чуть подчистили) ===
+          gsap.fromTo(
+            section,
             {
-              x: '45%',
-              scale: 0.92,
+              clipPath: 'inset(12% 8% 0% 8% round 18px)',
+              y: 80,
+              scale: 0.96,
             },
             {
-              x: 0,
+              clipPath: 'inset(0% 0% 0% 0% round 0px)',
+              y: 0,
               scale: 1,
-              duration: 0.5,
               ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 90%',
+                end: 'top 25%',
+                scrub: 1,
+              },
             },
           )
-          .to(shoeImage, {
-            x: '45%',
-            scale: 0.75,
-            duration: 0.55,
-            ease: 'none',
-          })
-      }
 
-      const background = section.querySelector(`.${styles.backgroundImage}`)
+          if (shoeImage) {
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            })
 
-      if (background) {
-        gsap.to(background, {
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'top top',
-            scrub: 1,
-          },
-        })
-      }
+            tl.fromTo(
+              shoeImage,
+              { x: '45%', scale: 0.92 },
+              { x: 0, scale: 1, duration: 0.5, ease: 'none' },
+            ).to(shoeImage, {
+              x: '45%',
+              scale: 0.75,
+              duration: 0.55,
+              ease: 'none',
+            })
+          }
+
+          if (background) {
+            gsap.to(background, {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'top top',
+                scrub: 1,
+              },
+            })
+          }
+        },
+      )
     }, section)
 
-    return () => ctx.revert()
+    return () => {
+      mm.revert()
+      ctx.revert()
+    }
   }, [])
 
   return (

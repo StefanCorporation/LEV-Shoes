@@ -6,15 +6,15 @@
 
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
-  height: 940px;
-  max-height: 1100px;
+  height: 100svh;
+  min-height: 640px;
 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 
-  padding: 25px clamp(24px, 5.4vw, 90px) 30px;
+  padding: calc(25px + var(--safe-top)) clamp(24px, 5.4vw, 90px)
+    calc(30px + var(--safe-bottom));
 
   color: var(--cream);
   background: var(--dark);
@@ -272,7 +272,7 @@
   border-radius: 100%;
   width: 100%;
   height: 78%;
-  min-height: 550px;
+  min-height: clamp(340px, 60svh, 550px);
   max-height: 700px;
 
   filter: drop-shadow(0 35px 35px rgba(0, 0, 0, 0.55));
@@ -577,6 +577,19 @@
    RESPONSIVE
 --------------------------------- */
 
+/* --------------------------------
+   MOBILE MENU
+--------------------------------- */
+
+.mobileMenu {
+  display: none;
+}
+
+/* --------------------------------
+   RESPONSIVE
+--------------------------------- */
+
+/* Ноутбук/планшет в ландшафте */
 @media (max-width: 1100px) {
   .content {
     grid-template-columns: 0.9fr 1.3fr 75px;
@@ -596,130 +609,328 @@
   }
 }
 
-@media (max-width: 760px) {
+/* Низкие ноутбуки (1366×768, 1280×720) */
+@media (min-width: 901px) and (max-height: 820px) {
   .hero {
-    height: auto;
-    min-height: 100svh;
-    max-height: none;
-    padding: 20px 22px 25px;
-  }
-
-  .brand {
-    gap: 10px;
+    padding-top: calc(18px + var(--safe-top));
+    padding-bottom: calc(20px + var(--safe-bottom));
   }
 
   .brand img {
-    width: 48px;
+    width: clamp(56px, 5.4vw, 84px);
   }
 
   .brandName {
-    font-size: 43px;
+    font-size: clamp(42px, 4vw, 62px);
   }
 
-  .brandName small {
-    font-size: 8px;
+  .eyebrow {
+    margin-bottom: 24px;
   }
 
+  .copy h1 {
+    font-size: clamp(60px, min(7.5vw, 13svh), 100px);
+  }
+
+  .copy p {
+    margin-top: 24px;
+  }
+
+  .cta {
+    margin-top: 28px;
+  }
+
+  .orbit {
+    margin-top: clamp(90px, 22svh, 190px);
+  }
+}
+
+/* Планшет в портрете и телефоны: вертикальная раскладка */
+@media (max-width: 900px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    padding: calc(18px + var(--safe-top))
+      max(22px, env(safe-area-inset-right, 0px)) calc(25px + var(--safe-bottom))
+      max(22px, env(safe-area-inset-left, 0px));
+  }
+
+  .background::after {
+    background: linear-gradient(
+      180deg,
+      rgba(19, 10, 6, 0.82) 0%,
+      rgba(19, 10, 6, 0.5) 45%,
+      rgba(19, 10, 6, 0.7) 100%
+    );
+  }
+
+  .smokeAtmosphere {
+    display: none;
+  }
+
+  /* header */
   .navigation {
     display: none;
   }
 
-  .content {
-    display: grid;
-    grid-template-columns: 1fr;
-    margin: 45px auto 25px;
+  .brand {
+    gap: 12px;
   }
 
-  .copy {
-    z-index: 4;
+  .brand img {
+    width: 52px;
   }
 
-  .eyebrow {
-    margin-bottom: 25px;
+  .brandName {
+    font-size: 46px;
+  }
+
+  .brandName small {
+    margin-top: 8px;
     font-size: 9px;
   }
 
+  .headerActions {
+    gap: 4px;
+  }
+
+  .headerActions button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  /* мобильное меню */
+  .mobileMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(22, 14, 14, 0.97);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      visibility 0.35s;
+  }
+
+  .mobileMenuOpen {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobileMenu nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .mobileMenu a {
+    padding: 6px 12px;
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 9vw, 44px);
+    letter-spacing: 0.04em;
+  }
+
+  /* основной контент */
+  .content {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+    margin: 32px auto 20px;
+  }
+
+  .eyebrow {
+    margin-bottom: 24px;
+    font-size: 10px;
+  }
+
   .copy h1 {
-    font-size: clamp(75px, 17vw, 110px);
+    font-size: clamp(70px, 18vw, 120px);
   }
 
   .copy p {
-    margin-top: 25px;
-    font-size: 19px;
+    margin-top: 24px;
+    font-size: clamp(20px, 3vw, 26px);
   }
 
   .cta {
-    min-width: 260px;
-    margin-top: 25px;
+    min-width: 280px;
+    margin-top: 28px;
+    padding: 14px 16px;
+    font-size: 11px;
   }
 
-  .productScene {
-    min-height: 340px;
-    margin-top: -15px;
-  }
-
+  /* сцена с обувью */
   .product {
-    width: 85%;
-    height: 95%;
-    min-height: 300px;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0 auto;
+    aspect-ratio: 1 / 0.8;
+    touch-action: pan-y;
+    filter: none; /* внешний drop-shadow дублировал внутренний */
   }
 
   .productDisplay {
-    width: 85%;
-    height: 95%;
-    min-height: 300px;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.5));
   }
 
   .orbit {
-    width: 90%;
+    top: 28%; /* подберите на глаз, если эллипс стоит не там */
+    left: 2.5%;
+    width: 95%;
+    height: 30%;
+    margin-top: 0;
   }
 
   .rotationLabel {
-    top: 12%;
-    right: 0;
-    font-size: 20px;
+    top: 6%;
+    right: 2%;
+    font-size: 22px;
   }
 
+  .revealGlow {
+    filter: none; /* статичный blur(35px) на анимируемом слое дорог для Safari */
+  }
+
+  /* миниатюры в одну строку, всегда влезают */
   .thumbnails {
-    flex-direction: row;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
   }
 
   .thumbnail,
   .thumbnailActive {
-    width: 58px;
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .location > span {
+    min-width: 0;
+  }
+
+  .galleryControls button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Телефоны */
+@media (max-width: 640px) {
+  .brand img {
+    width: 46px;
+  }
+
+  .brandName {
+    font-size: 42px;
+  }
+
+  .cta {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .product {
+    margin-top: -8px;
   }
 
   .bottom {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+    text-align: center;
   }
 
   .scroll {
     display: none;
   }
 
+  .galleryControls {
+    order: -1;
+    justify-content: center;
+  }
+
   .location > span {
-    min-width: auto;
+    margin: 0 auto;
   }
 
   .location p {
-    font-size: 8px;
+    justify-content: center;
+    font-size: 10px;
+  }
+}
+
+/* Телефон в ландшафте: текст слева, обувь справа */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .content {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    align-items: center;
+    margin: 16px auto;
   }
 
-  .galleryControls {
-    gap: 8px;
+  .thumbnails {
+    grid-column: 1 / -1;
+    max-width: 360px;
   }
 
-  .galleryControls > span {
-    margin-right: 4px;
+  .copy h1 {
+    font-size: 56px;
   }
 
-  .galleryControls button {
-    width: 34px;
-    height: 34px;
+  .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .copy p {
+    margin-top: 14px;
+  }
+
+  .cta {
+    width: auto;
+    margin-top: 16px;
+  }
+
+  .product {
+    height: 240px;
+    aspect-ratio: auto;
+    margin-top: 0;
+  }
+}
+
+/* Тач: убираем «залипающие» hover-эффекты */
+@media (hover: none) {
+  .thumbnail:hover {
+    transform: none;
+    border-color: rgba(216, 177, 124, 0.35);
+  }
+
+  .cta:hover {
+    background: transparent;
+    color: var(--gold-light);
+  }
+
+  .galleryControls button:hover {
+    background: transparent;
+    color: var(--cream);
   }
 }
 
@@ -727,7 +938,8 @@
   .thumbnail,
   .thumbnailActive,
   .cta,
-  .galleryControls button {
+  .galleryControls button,
+  .mobileMenu {
     transition: none;
   }
 }

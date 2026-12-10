@@ -9,49 +9,66 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function SmoothScroll() {
   useEffect(() => {
-    // адресная строка мобильного браузера не должна вызывать refresh
-    ScrollTrigger.config({ ignoreMobileResize: true })
+    // Не обновляем ScrollTrigger при изменении высоты мобильной адресной строки
+    ScrollTrigger.config({
+      ignoreMobileResize: true,
+    })
 
     const isTouch = window.matchMedia('(pointer: coarse)').matches
+
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
 
     let lenis: Lenis | null = null
     let update: ((time: number) => void) | null = null
+    let cancelled = false
 
-    // плавный скролл только для мыши/трекпада
+    // Плавный скролл только для мыши и трекпада
     if (!isTouch && !reduceMotion) {
       lenis = new Lenis({
         autoRaf: false,
         duration: 1.2,
         smoothWheel: true,
       })
+
       lenis.on('scroll', ScrollTrigger.update)
 
-      update = (time: number) => lenis!.raf(time * 1000)
+      update = (time: number) => {
+        lenis?.raf(time * 1000)
+      }
+
       gsap.ticker.add(update)
-      gsap.ticker.lagSmoothing(0)
     }
 
-    // пересчёт триггеров, когда раскладка стала финальной
-    let cancelled = false
-    const refresh = () => {
-      if (!cancelled) ScrollTrigger.refresh()
-    }
-    if (document.readyState !== 'complete') {
-      window.addEventListener('load', refresh, { once: true })
-    }
-    document.fonts?.ready.then(refresh)
+    // Ждём загрузки страницы и шрифтов перед пересчётом триггеров
+    const pageLoaded =
+      document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            window.addEventListener('load', () => resolve(), {
+              once: true,
+            })
+          })
+
+    const fontsLoaded = document.fonts?.ready ?? Promise.resolve()
+
+    Promise.all([pageLoaded, fontsLoaded]).then(() => {
+      if (!cancelled) {
+        ScrollTrigger.refresh()
+      }
+    })
 
     return () => {
       cancelled = true
-      window.removeEventListener('load', refresh)
-      if (lenis && update) {
+
+      if (lenis) {
         lenis.off('scroll', ScrollTrigger.update)
-        gsap.ticker.remove(update)
-        gsap.ticker.lagSmoothing(500, 33)
         lenis.destroy()
+      }
+
+      if (update) {
+        gsap.ticker.remove(update)
       }
     }
   }, [])

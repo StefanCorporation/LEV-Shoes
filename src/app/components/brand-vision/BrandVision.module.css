@@ -214,23 +214,23 @@
     object-position: 58% center;
   }
 
-  .bossLayer {
-    left: 0;
-    width: 55%;
-    height: 72%;
+  /* Увеличение фигур */
+  .bossLayer img {
+    object-fit: contain;
+    transform: scale(3.4);
+    transform-origin: center bottom;
   }
 
-  .modelerLayer {
-    left: 43%;
-    width: 58%;
-    height: 72%;
+  .modelerLayer img {
+    object-fit: contain;
+    transform: scale(3.4);
+    transform-origin: center bottom;
   }
-
   .tableLayer {
-    width: 115%;
-    left: -7%;
-    height: 43%;
-    bottom: -10%;
+    width: 135%;
+    left: -17%;
+    height: 55%;
+    bottom: -12%;
   }
 
   .content {

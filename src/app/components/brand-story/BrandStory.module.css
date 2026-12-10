@@ -422,7 +422,15 @@
     left: 2%;
     bottom: -2%;
     width: 115%;
-    height: 78%;
+    height: 98%;
+  }
+
+  .shoemakerLayer img {
+    object-fit: contain;
+    object-position: bottom center;
+
+    transform: scale(1.8);
+    transform-origin: 50% 100%;
   }
 
   .shoemakerLayer img {
@@ -433,20 +441,19 @@
   /* Workbench */
   .tableLayer {
     left: -5%;
-    bottom: -15%;
+    bottom: -10%;
     width: 125%;
     height: 52%;
   }
 
   /* Arm and hammer */
   .armPivot {
-    left: 53%;
-    top: 68%;
-
     position: absolute;
     z-index: 4;
-    left: 56%;
-    top: 58%;
+
+    left: 27%;
+    top: 68%;
+
     width: 0;
     height: 0;
   }
@@ -454,6 +461,13 @@
   .armLayer {
     width: 190px;
     height: 165px;
+  }
+
+  .armLayer img {
+    object-fit: contain;
+    object-position: left top;
+    transform: translate(-30px, -15px) scale(1.15);
+    transform-origin: left top;
   }
 
   /* Text */
