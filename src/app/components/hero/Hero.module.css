@@ -943,3 +943,65 @@
     transition: none;
   }
 }
+
+/* Language switcher */
+.languageSwitcher {
+  position: relative;
+  z-index: 20;
+}
+
+.languageButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid rgba(198, 155, 96, 0.35);
+  background: rgba(23, 13, 8, 0.45);
+  color: #e5c18e;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.languageButton:hover {
+  background: rgba(198, 155, 96, 0.12);
+  border-color: #c69b60;
+}
+
+.languageDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 76px;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  border: 1px solid rgba(198, 155, 96, 0.3);
+  background: #170d08;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.languageDropdown button {
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  color: #f2e5d3;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.languageDropdown button:hover,
+.languageDropdown .selectedLanguage {
+  color: #e5c18e;
+  background: rgba(198, 155, 96, 0.12);
+}

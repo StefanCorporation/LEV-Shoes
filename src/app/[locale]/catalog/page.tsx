@@ -1,14 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import type { Category, Product } from '../data/products'
+import type { Category, Product } from '@/app/data/products'
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { products } from '../data/products'
+import { products } from '@/app/data/products'
 import styles from './Catalog.module.css'
 
 export default function CatalogPage() {

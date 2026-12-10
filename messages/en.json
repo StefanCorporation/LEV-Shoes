@@ -1,0 +1,81 @@
+{
+  "Navigation": {
+    "home": "HOME",
+    "collection": "COLLECTION",
+    "ourStory": "OUR STORY",
+    "contact": "CONTACT",
+    "language": "LANGUAGE"
+  },
+  "Hero": {
+    "eyebrow": "ITALIAN HERITAGE · GEORGIAN CRAFT",
+    "title": "THE ART OF EVERY STEP",
+    "description": "Discover the world of LEV Shoes.",
+    "cta": "DISCOVER THE COLLECTION",
+    "scroll": "SCROLL TO EXPLORE"
+  },
+  "Collection": {
+    "eyebrow": "OUR COLLECTION",
+    "title": "CRAFTED TO BE TIMELESS",
+    "description": "A perfect balance of elegance, craftsmanship and character.",
+    "discover": "EXPLORE COLLECTION"
+  },
+  "BrandStory": {
+    "eyebrow": "OUR STORY",
+    "title": "CRAFTED TO BE TIMELESS",
+    "description": "Every pair tells a story of dedication, precision and passion.",
+    "highlight": "Made by hand. Made to last."
+  },
+  "BrandVision": {
+    "eyebrow": "OUR PHILOSOPHY",
+    "title": "WHERE IDEAS TAKE FORM",
+    "description": "Where imagination meets craftsmanship, every detail has a purpose."
+  },
+  "BrandCutting": {
+    "eyebrow": "THE ART OF MAKING",
+    "title": "PRECISION IN EVERY DETAIL",
+    "description": "Carefully selected materials meet the hands of skilled artisans."
+  },
+  "ShoeAssembly": {
+    "eyebrow": "THE MAKING OF A MASTERPIECE",
+    "title": "EVERY DETAIL MATTERS",
+    "insole": "A foundation of comfort and quality.",
+    "leather": "Selected natural leather, shaped with precision.",
+    "sole": "A strong foundation for every step.",
+    "heel": "Designed for balance, elegance and confidence.",
+    "lion": "The signature of LEV Shoes."
+  },
+  "FeaturedCollection": {
+    "eyebrow": "THE COLLECTION",
+    "title": "FIND YOUR PERFECT PAIR",
+    "all": "ALL",
+    "women": "WOMEN",
+    "men": "MEN",
+    "viewAll": "VIEW ALL PRODUCTS"
+  },
+  "Footer": {
+    "tagline": "CRAFTED WITH PURPOSE. DESIGNED TO LAST.",
+    "navigation": "NAVIGATION",
+    "contact": "CONTACT",
+    "rights": "ALL RIGHTS RESERVED."
+  },
+  "Catalog": {
+    "backHome": "BACK TO HOME",
+    "eyebrow": "LEV SHOES — COLLECTION",
+    "title": "Our Collection.",
+    "description": "Discover footwear shaped by craftsmanship, timeless design and attention to detail.",
+    "explore": "EXPLORE",
+    "categories": "Categories",
+    "allShoes": "All Shoes",
+    "women": "Women",
+    "men": "Men",
+    "crafted": "Crafted with purpose. Designed to last.",
+    "curated": "CURATED COLLECTION",
+    "products": "PRODUCTS",
+    "quickView": "QUICK VIEW",
+    "discover": "DISCOVER",
+    "availableSizes": "AVAILABLE SIZES",
+    "addToBag": "ADD TO BAG",
+    "selectSize": "Please select a size first.",
+    "addedToBag": "added to bag."
+  }
+}

@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import SmoothScroll from './components/smooth-scroll/SmoothScroll'
+import { notFound } from 'next/navigation'
+import { hasLocale, NextIntlClientProvider } from 'next-intl'
+import { getMessages, setRequestLocale } from 'next-intl/server'
+
+import { routing } from '@/i18n/routing'
+import SmoothScroll from '../components/smooth-scroll/SmoothScroll'
+
 import 'lenis/dist/lenis.css'
 import {
   Cormorant_Garamond,
@@ -7,13 +13,13 @@ import {
   Noto_Serif_Georgian,
 } from 'next/font/google'
 
-import './globals.css'
+import '../globals.css'
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  viewportFit: 'cover', // чтобы работать с вырезами iPhone через env(safe-area-inset-*)
-  themeColor: '#f7f3eb', // цвет адресной строки на мобильных
+  viewportFit: 'cover',
+  themeColor: '#f7f3eb',
 }
 
 const displayFont = Cormorant_Garamond({
@@ -65,18 +71,35 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+type Props = {
   children: React.ReactNode
-}>) {
+  params: Promise<{ locale: string }>
+}
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
+}
+
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale } = await params
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound()
+  }
+
+  setRequestLocale(locale)
+
+  const messages = await getMessages()
+
   return (
-    <html lang="ka">
+    <html lang={locale}>
       <body
         className={`${displayFont.variable} ${georgianSans.variable} ${georgianSerif.variable}`}
       >
-        <SmoothScroll />
-        {children}
+        <NextIntlClientProvider messages={messages}>
+          <SmoothScroll />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   )

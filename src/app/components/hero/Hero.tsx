@@ -16,9 +16,12 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   MapPin,
 } from 'lucide-react'
-
+import { useTranslations } from 'next-intl'
+import { useLocale } from 'next-intl'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import styles from './Hero.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -46,19 +49,39 @@ const products = [
   { image: '/images/hero/down1.png', alt: 'LEV shoe, bottom view' },
 ]
 
-const navLinks = [
-  { href: '#home', label: 'HOME' },
-  { href: '#collection', label: 'COLLECTION' },
-  { href: '#story', label: 'OUR STORY' },
-  { href: '#contact', label: 'CONTACT' },
-]
-
 export default function Hero() {
+  const t = useTranslations('Hero')
+  const nav = useTranslations('Navigation')
+  const locale = useLocale()
+  const pathname = usePathname()
+  const router = useRouter()
+
+  const languages = [
+    { code: 'en', label: 'EN', flag: '🇬🇧' },
+    { code: 'ka', label: 'KA', flag: '🇬🇪' },
+    { code: 'ru', label: 'RU', flag: '🇷🇺' },
+    { code: 'hy', label: 'HY', flag: '🇦🇲' },
+  ] as const
+
+  const changeLanguage = (nextLocale: (typeof languages)[number]['code']) => {
+    if (nextLocale === locale) return
+
+    router.replace(pathname, { locale: nextLocale })
+  }
+
+  const navLinks = [
+    { href: '#home', label: nav('home') },
+    { href: '#collection', label: nav('collection') },
+    { href: '#story', label: nav('ourStory') },
+    { href: '#contact', label: nav('contact') },
+  ]
+
   const heroRef = useRef<HTMLElement>(null)
 
   // Индекс выбранного изображения
   const [activeProduct, setActiveProduct] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [languageOpen, setLanguageOpen] = useState(false)
   const imageRef = useRef<HTMLImageElement>(null)
   const touchStartX = useRef<number | null>(null)
 
@@ -319,15 +342,51 @@ export default function Hero() {
         </a>
 
         <nav className={`${styles.navigation} hero-navigation`}>
-          <a className={styles.activeLink} href="#home">
-            HOME
-          </a>
-          <a href="#collection">COLLECTION</a>
-          <a href="#story">OUR STORY</a>
-          <a href="#contact">CONTACT</a>
+          {navLinks.map((link, index) => (
+            <a
+              key={link.href}
+              className={index === 0 ? styles.activeLink : undefined}
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
         <div className={styles.headerActions}>
+          <div className={styles.languageSwitcher}>
+            <button
+              type="button"
+              className={styles.languageButton}
+              onClick={() => setLanguageOpen((open) => !open)}
+              aria-label="Select language"
+              aria-expanded={languageOpen}
+            >
+              {locale.toUpperCase()}
+              <ChevronDown size={14} />
+            </button>
+
+            {languageOpen && (
+              <div className={styles.languageDropdown}>
+                {languages.map((language) => (
+                  <button
+                    key={language.code}
+                    type="button"
+                    className={
+                      locale === language.code ? styles.selectedLanguage : ''
+                    }
+                    onClick={() => {
+                      changeLanguage(language.code)
+                      setLanguageOpen(false)
+                    }}
+                  >
+                    <span>{language.flag}</span> {language.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           <button aria-label="Shopping bag">
             <ShoppingBag />
           </button>
@@ -366,23 +425,15 @@ export default function Hero() {
         <div className={`${styles.copy} hero-copy`}>
           <span className={styles.eyebrow}>
             <span />
-            SIGNATURE COLLECTION
+            {t('eyebrow')}
           </span>
 
-          <h1>
-            Timeless
-            <br />
-            <em>Elegance</em>
-          </h1>
+          <h1>{t('title')}</h1>
 
-          <p>
-            A masterpiece
-            <br />
-            in every detail.
-          </p>
+          <p>{t('description')}</p>
 
           <a href="#collection" className={styles.cta}>
-            DISCOVER THE COLLECTION
+            {t('cta')}
             <span>→</span>
           </a>
         </div>
@@ -454,9 +505,8 @@ export default function Hero() {
             {`GEORGIA · WOMEN'S COLLECTION`}
           </p>
         </div>
-
         <a className={styles.scroll} href="#collection">
-          SCROLL
+          {t('scroll')}
           <span>↓</span>
         </a>
 
