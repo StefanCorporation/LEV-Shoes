@@ -1,10 +1,21 @@
 'use client'
 
 import Image from 'next/image'
-import { useRef, useLayoutEffect } from 'react'
+import { useRef, useLayoutEffect, type CSSProperties } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './BrandCutting.module.css'
+
+gsap.registerPlugin(ScrollTrigger)
+
+// Детерминированные параметры пылинок (без Math.random, чтобы не ломать гидратацию)
+const DUST = Array.from({ length: 55 }, (_, i) => ({
+  left: `${(i * 37) % 100}%`,
+  top: `${(i * 53) % 100}%`,
+  size: i % 7 === 0 ? 2 : 1,
+  duration: `${7 + (i % 5)}s`,
+  delay: `-${((i * 1.3) % 8).toFixed(2)}s`,
+}))
 
 export default function BrandCutting() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -16,13 +27,22 @@ export default function BrandCutting() {
   const contentRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger)
-
     const section = sectionRef.current
-
     if (!section) return
 
     const ctx = gsap.context(() => {
+      // Начальные состояния
+      gsap.set(backgroundRef.current, { scale: 1.12 })
+      gsap.set(tableRef.current, { yPercent: 12 })
+      gsap.set(cutterRef.current, { autoAlpha: 0, xPercent: -15 })
+      gsap.set(contentRef.current, {
+        autoAlpha: 0,
+        x: 70,
+        filter: 'blur(12px)',
+      })
+      gsap.set(cutterRaisedRef.current, { opacity: 0 })
+      gsap.set(cutterDownRef.current, { opacity: 1 })
+
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -31,39 +51,8 @@ export default function BrandCutting() {
           pin: true,
           scrub: 1,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
-      })
-
-      // Начальные состояния
-      gsap.set(backgroundRef.current, {
-        scale: 1.12,
-      })
-
-      gsap.set(tableRef.current, {
-        yPercent: 12,
-      })
-
-      gsap.set(cutterRef.current, {
-        autoAlpha: 0,
-        xPercent: -15,
-      })
-
-      gsap.set(contentRef.current, {
-        autoAlpha: 0,
-        x: 70,
-        filter: 'blur(12px)',
-      })
-
-      gsap.set(cutterRaisedRef.current, {
-        opacity: 0,
-      })
-
-      gsap.set(cutterDownRef.current, {
-        opacity: 1,
-      })
-
-      gsap.set(cutterRaisedRef.current, {
-        opacity: 0,
       })
 
       // Мерцание фабричных ламп
@@ -94,38 +83,25 @@ export default function BrandCutting() {
       // 1. Камера постепенно открывает мастерскую
       timeline.to(
         backgroundRef.current,
-        {
-          scale: 1,
-          duration: 5,
-          ease: 'none',
-        },
+        { scale: 1, duration: 5, ease: 'none' },
         0,
       )
 
       // 2. Стол выдвигается на передний план
       timeline.to(
         tableRef.current,
-        {
-          yPercent: 0,
-          duration: 3,
-          ease: 'power2.out',
-        },
+        { yPercent: 0, duration: 3, ease: 'power2.out' },
         0.5,
       )
 
       // 3. Появляется кройщик
       timeline.to(
         cutterRef.current,
-        {
-          autoAlpha: 1,
-          xPercent: 0,
-          duration: 2,
-          ease: 'power2.out',
-        },
+        { autoAlpha: 1, xPercent: 0, duration: 2, ease: 'power2.out' },
         0.5,
       )
 
-      // 4. Проявляется текст справа
+      // 4. Проявляется текст
       timeline.to(
         contentRef.current,
         {
@@ -138,15 +114,10 @@ export default function BrandCutting() {
         2.5,
       )
 
-      // 5. Кройщик постепенно поднимает голову
-
+      // 5. Кройщик поднимает голову
       timeline.to(
         cutterRaisedRef.current,
-        {
-          opacity: 1,
-          duration: 2,
-          ease: 'sine.inOut',
-        },
+        { opacity: 1, duration: 2, ease: 'sine.inOut' },
         4.5,
       )
     }, section)
@@ -156,61 +127,77 @@ export default function BrandCutting() {
 
   return (
     <section ref={sectionRef} className={styles.brandCutting} id="cutting">
-      {/* Фон мастерской */}
       <div className={styles.scene}>
-        <div ref={backgroundRef} className={styles.backgroundLayer}>
-          <Image
-            src="/images/brand/fabric/background.jpeg"
-            alt="Leather cutting workshop"
-            fill
-            priority={false}
-            sizes="100vw"
-          />
+        {/* Сцена 16:9: фон, лампы, стол и кройщик масштабируются вместе */}
+        <div className={styles.stage}>
+          {/* Фон мастерской */}
+          <div ref={backgroundRef} className={styles.backgroundLayer}>
+            <Image
+              src="/images/brand/fabric/background.jpeg"
+              alt="Leather cutting workshop"
+              fill
+              priority={false}
+              sizes="100vw"
+            />
+          </div>
+
+          {/* Свет от фабричных ламп */}
+          <div className={`${styles.lamp} ${styles.lampOne}`} />
+          <div className={`${styles.lamp} ${styles.lampTwo}`} />
+          <div className={`${styles.lamp} ${styles.lampThree}`} />
+
+          {/* Рабочий стол */}
+          <div ref={tableRef} className={styles.tableLayer}>
+            <Image
+              src="/images/brand/fabric/table1.png"
+              alt="Leather cutting workbench"
+              fill
+              sizes="100vw"
+            />
+          </div>
+
+          {/* Кройщик */}
+          <div ref={cutterRef} className={styles.cutterLayer}>
+            {/* Первый кадр — голова опущена */}
+            <Image
+              ref={cutterDownRef}
+              src="/images/brand/fabric/cutter3.png"
+              alt="Leather cutter looking down"
+              fill
+              sizes="100vw"
+              className={styles.cutterFrame}
+            />
+
+            {/* Второй кадр — голова поднята */}
+            <Image
+              ref={cutterRaisedRef}
+              src="/images/brand/fabric/head6.png"
+              alt="Leather cutter looking at camera"
+              fill
+              sizes="100vw"
+              className={styles.cutterFrameRaised}
+            />
+          </div>
         </div>
 
-        {/* Свет от фабричных ламп */}
-        <div className={`${styles.lamp} ${styles.lampOne}`} />
-        <div className={`${styles.lamp} ${styles.lampTwo}`} />
-        <div className={`${styles.lamp} ${styles.lampThree}`} />
-
-        {/* Пыль в воздухе */}
+        {/* Пыль в воздухе (на весь экран, поверх сцены) */}
         <div className={styles.dustLayer} aria-hidden="true">
-          {Array.from({ length: 55 }).map((_, i) => (
-            <span key={i} className={styles.dustParticle} />
+          {DUST.map((d, i) => (
+            <span
+              key={i}
+              className={styles.dustParticle}
+              style={
+                {
+                  left: d.left,
+                  top: d.top,
+                  width: d.size,
+                  height: d.size,
+                  animationDuration: d.duration,
+                  animationDelay: d.delay,
+                } as CSSProperties
+              }
+            />
           ))}
-        </div>
-
-        {/* Рабочий стол */}
-        <div ref={tableRef} className={styles.tableLayer}>
-          <Image
-            src="/images/brand/fabric/table1.png"
-            alt="Leather cutting workbench"
-            fill
-            sizes="100vw"
-          />
-        </div>
-
-        {/* Кройщик */}
-        <div ref={cutterRef} className={styles.cutterLayer}>
-          {/* Первый кадр — голова опущена */}
-          <Image
-            ref={cutterDownRef}
-            src="/images/brand/fabric/cutter3.png"
-            alt="Leather cutter looking down"
-            fill
-            sizes="100vw"
-            className={styles.cutterFrame}
-          />
-
-          {/* Второй кадр — голова поднята */}
-          <Image
-            ref={cutterRaisedRef}
-            src="/images/brand/fabric/head6.png"
-            alt="Leather cutter looking at camera"
-            fill
-            sizes="100vw"
-            className={styles.cutterFrameRaised}
-          />
         </div>
 
         {/* Текстовая композиция */}

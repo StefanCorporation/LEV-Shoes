@@ -14,7 +14,24 @@
   height: 100%;
   overflow: hidden;
   isolation: isolate;
+  container-type: size; /* для cqw / cqh */
 }
+
+/* ---------- Сцена 16:9, ведёт себя как object-fit: cover ---------- */
+
+.stage {
+  --focus-x: 50%; /* какая точка сцены по горизонтали в центре экрана */
+
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 16 / 9;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  translate: calc(-1 * var(--focus-x)) -50%;
+}
+
+/* Все слои сцены — в процентах от сцены */
 
 .backgroundLayer {
   position: absolute;
@@ -62,6 +79,82 @@
   opacity: 0;
 }
 
+/* ---------- Лампы ---------- */
+
+.lamp {
+  position: absolute;
+  z-index: 2;
+  top: -15%;
+  width: 35%;
+  height: 65%;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse at top,
+    rgba(255, 202, 135, 0.35) 0%,
+    rgba(255, 174, 100, 0.16) 25%,
+    rgba(255, 150, 80, 0.05) 55%,
+    transparent 75%
+  );
+  filter: blur(18px);
+}
+
+.lampOne {
+  left: 0%;
+}
+
+.lampTwo {
+  left: 33%;
+}
+
+.lampThree {
+  right: 0%;
+}
+
+/* ---------- Пыль ---------- */
+
+.dustLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dustParticle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 224, 180, 1);
+  box-shadow:
+    0 0 5px rgba(255, 210, 150, 1),
+    0 0 12px rgba(255, 175, 95, 0.8);
+  opacity: 0;
+  animation: dustFloat 8s linear infinite;
+}
+
+@keyframes dustFloat {
+  0% {
+    transform: translate3d(0, 40px, 0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.9;
+  }
+
+  75% {
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate3d(55px, -140px, 0);
+    opacity: 0;
+  }
+}
+
+/* ---------- Текст ---------- */
+
 .content {
   position: absolute;
   z-index: 5;
@@ -106,94 +199,58 @@
   letter-spacing: 2.5px;
 }
 
-.lampGlow {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  pointer-events: none;
+/* ---------- Мобильная версия ---------- */
 
-  background: radial-gradient(
-    ellipse at 48% 12%,
-    rgba(255, 190, 105, 0.22) 0%,
-    rgba(255, 166, 85, 0.08) 22%,
-    transparent 88%
-  );
-
-  mix-blend-mode: screen;
-  opacity: 0.7;
-}
-
-.lamp {
-  position: absolute;
-  z-index: 2;
-  top: -15%;
-  width: 35%;
-  height: 65%;
-  pointer-events: none;
-  opacity: 0;
-  mix-blend-mode: screen;
-  background: radial-gradient(
-    ellipse at top,
-    rgba(255, 202, 135, 0.35) 0%,
-    rgba(255, 174, 100, 0.16) 25%,
-    rgba(255, 150, 80, 0.05) 55%,
-    transparent 75%
-  );
-  filter: blur(18px);
-}
-
-.lampOne {
-  left: 0%;
-}
-
-.lampTwo {
-  left: 33%;
-}
-
-.lampThree {
-  right: 0%;
-}
-
-.dustLayer {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 1;
-}
-
-.dustParticle {
-  position: absolute;
-  left: calc(var(--i) * 1.8%);
-  top: calc((var(--i) * 37%) - 10%);
-  width: 1px;
-  height: 1px;
-  border-radius: 50%;
-  background: rgba(255, 224, 180, 1);
-  box-shadow:
-    0 0 5px rgba(255, 210, 150, 1),
-    0 0 12px rgba(255, 175, 95, 0.8);
-  opacity: 0;
-  animation: dustFloat 8s linear infinite;
-}
-
-@keyframes dustFloat {
-  0% {
-    transform: translate3d(0, 40px, 0);
-    opacity: 0;
+@media (max-width: 768px) {
+  .brandCutting {
+    min-height: 680px;
   }
 
-  20% {
-    opacity: 0.9;
+  /* Кройщик стоит примерно на 27–30% ширины сцены.
+     Подберите значение, чтобы он был в кадре: 25–40%. */
+  .stage {
+    --focus-x: 30%;
   }
 
-  75% {
-    opacity: 0.65;
+  /* Текст сверху на всю ширину */
+  .content {
+    top: 6%;
+    left: 7%;
+    right: 7%;
+    width: auto;
+    max-width: 100%;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
   }
 
-  100% {
-    transform: translate3d(55px, -140px, 0);
-    opacity: 0;
+  .eyebrow {
+    margin-bottom: 16px;
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .content h2 {
+    font-size: clamp(30px, 8vw, 40px);
+    letter-spacing: -1px;
+  }
+
+  .content p {
+    max-width: 300px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(242, 229, 211, 0.85);
+  }
+
+  .signature {
+    margin-top: 20px;
+  }
+
+  .lamp {
+    filter: blur(12px);
+  }
+
+  /* Меньше пыли на телефоне */
+  .dustParticle:nth-child(n + 26) {
+    display: none;
   }
 }

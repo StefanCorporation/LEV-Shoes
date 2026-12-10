@@ -14,7 +14,32 @@
   height: 100%;
   overflow: hidden;
   isolation: isolate;
+  container-type: size; /* для cqw / cqh */
 }
+
+/* ---------- Камера ---------- */
+
+.workGroup {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform-origin: center center;
+}
+
+/* ---------- Сцена 16:9, ведёт себя как object-fit: cover ---------- */
+
+.stage {
+  --focus-x: 50%; /* какая точка сцены по горизонтали в центре экрана */
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 16 / 9;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  translate: calc(-1 * var(--focus-x)) -50%;
+}
+
+/* Все слои — в процентах от сцены */
 
 .backgroundLayer {
   position: absolute;
@@ -41,7 +66,6 @@
   left: 25%;
   width: 45%;
   height: 160%;
-
   background: linear-gradient(
     105deg,
     transparent 0%,
@@ -52,7 +76,6 @@
     rgba(255, 214, 153, 0.02) 80%,
     transparent 100%
   );
-
   filter: blur(18px);
   mix-blend-mode: screen;
   pointer-events: none;
@@ -73,20 +96,13 @@
   opacity: 0.5;
 }
 
-.workGroup {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  transform-origin: center center;
-}
-
 .bossLayer {
   position: absolute;
   left: 17%;
   bottom: -2%;
   width: 58%;
   height: 100%;
-  z-index: 2;
+  z-index: 3;
 }
 
 .modelerLayer {
@@ -95,16 +111,16 @@
   bottom: -2%;
   width: 57%;
   height: 100%;
-  z-index: 2;
+  z-index: 3;
 }
 
 .tableLayer {
   position: absolute;
   left: 8%;
-  bottom: -36%;
+  bottom: -33%;
   width: 80%;
   height: 102%;
-  z-index: 3;
+  z-index: 4;
 }
 
 .bossLayer img,
@@ -113,6 +129,8 @@
   object-fit: contain;
   object-position: bottom center;
 }
+
+/* ---------- Текст ---------- */
 
 .content {
   position: absolute;
@@ -194,43 +212,34 @@
   inset: 0;
   z-index: 10;
   pointer-events: none;
-
   background: radial-gradient(
     ellipse at 50% 50%,
     rgba(198, 155, 96, 0.12) 0%,
     rgba(28, 16, 12, 0.65) 55%,
     #1c100c 100%
   );
-
   opacity: 1;
 }
+
+/* ---------- Мобильная версия ---------- */
 
 @media (max-width: 768px) {
   .brandVision {
     min-height: 680px;
   }
 
-  .backgroundLayer img {
-    object-position: 58% center;
+  /* Меняем только то, какая часть сцены в кадре.
+     Босс, дизайнер и стол сохраняют взаимное положение. */
+  .stage {
+    --focus-x: 50%; /* подберите: двигайте 40–60% */
   }
 
-  /* Увеличение фигур */
-  .bossLayer img {
-    object-fit: contain;
-    transform: scale(3.4);
-    transform-origin: center bottom;
+  .bossLayer {
+    left: 21%;
   }
 
-  .modelerLayer img {
-    object-fit: contain;
-    transform: scale(3.4);
-    transform-origin: center bottom;
-  }
-  .tableLayer {
-    width: 135%;
-    left: -17%;
-    height: 55%;
-    bottom: -12%;
+  .modelerLayer {
+    left: 25%;
   }
 
   .content {
@@ -247,6 +256,10 @@
 
   .content h2 {
     font-size: clamp(36px, 9vw, 50px);
+  }
+
+  .divider {
+    margin: 18px 0;
   }
 
   .content p {

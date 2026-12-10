@@ -37,6 +37,32 @@ const georgianSerif = Noto_Serif_Georgian({
 export const metadata: Metadata = {
   title: 'LEV Shoes — The Art of Every Step',
   description: 'Discover the world of LEV Shoes.',
+  manifest: '/images/favicon/site.webmanifest',
+  icons: {
+    icon: [
+      {
+        url: '/images/favicon/favicon.ico',
+        sizes: 'any',
+      },
+      {
+        url: '/images/favicon/favicon-16x16.png',
+        sizes: '16x16',
+        type: 'image/png',
+      },
+      {
+        url: '/images/favicon/favicon-32x32.png',
+        sizes: '32x32',
+        type: 'image/png',
+      },
+    ],
+    apple: [
+      {
+        url: '/images/favicon/apple-touch-icon.png',
+        sizes: '180x180',
+        type: 'image/png',
+      },
+    ],
+  },
 }
 
 export default function RootLayout({
