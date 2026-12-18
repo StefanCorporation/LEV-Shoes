@@ -4,11 +4,14 @@ import { useState, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import styles from './FeaturedCollection.module.css'
 import ProductCard from '../products/ProductCard'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 
 import { products, type Category } from '../../data/products'
 
 export default function FeaturedCollection() {
+  const t = useTranslations('FeaturedCollection')
+
   const [category, setCategory] = useState<Category>('women')
 
   const sectionRef = useRef<HTMLElement>(null)
@@ -52,15 +55,13 @@ export default function FeaturedCollection() {
     >
       <div className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>DISCOVER THE COLLECTION</span>
+          <span className={styles.eyebrow}>{t('eyebrow')}</span>
 
-          <h2>
-            Designed to <em>be remembered.</em>
-          </h2>
+          <h2>{t('title')}</h2>
         </div>
 
         <Link href="/catalog" className={styles.viewAll}>
-          VIEW ALL
+          {t('viewAll')}
           <span>↗</span>
         </Link>
       </div>
@@ -70,14 +71,14 @@ export default function FeaturedCollection() {
           className={category === 'women' ? styles.active : ''}
           onClick={() => setCategory('women')}
         >
-          WOMEN
+          {t('women')}
         </button>
 
         <button
           className={category === 'men' ? styles.active : ''}
           onClick={() => setCategory('men')}
         >
-          MEN
+          {t('men')}
         </button>
       </div>
 

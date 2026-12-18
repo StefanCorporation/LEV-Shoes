@@ -951,6 +951,7 @@
 }
 
 .languageButton {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1004,4 +1005,10 @@
 .languageDropdown .selectedLanguage {
   color: #e5c18e;
   background: rgba(198, 155, 96, 0.12);
+}
+
+.languageDropdown button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }

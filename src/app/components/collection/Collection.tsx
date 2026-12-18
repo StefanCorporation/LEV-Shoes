@@ -4,12 +4,13 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image from 'next/image'
-
+import { useTranslations } from 'next-intl'
 import styles from './Collection.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Collection() {
+  const t = useTranslations('Collection')
   const collectionRef = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -140,15 +141,15 @@ export default function Collection() {
     <section ref={collectionRef} className={styles.collection} id="collection">
       <div className={styles.backgroundImage}></div>
       <div className={styles.content}>
-        <span className={styles.eyebrow}>THE ART OF CRAFTSMANSHIP</span>
+        <span className={styles.eyebrow}>{t('eyebrow')}</span>
 
         <h2>
-          Every Detail
+          {t('title')}
           <br />
-          <em>Matters.</em>
+          <em>{t('highlight')}</em>
         </h2>
 
-        <p>Beauty is not simply seen. It is felt in every detail.</p>
+        <p>{t('description')}</p>
       </div>
 
       <div className={styles.shoePanel}>

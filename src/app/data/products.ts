@@ -1,15 +1,24 @@
 export type Category = 'women' | 'men'
 
+export type ProductLabel = 'NEW ARRIVAL' | 'BESTSELLER' | 'LIMITED'
+
 export type Product = {
   id: number
-  name: string
   slug: string
+  name: string
   sku: string
   price: number
-  image: string
-  hoverImage: string
+
   category: Category
-  label: 'NEW ARRIVAL' | 'BESTSELLER' | 'LIMITED'
+  label: ProductLabel
+
+  images: {
+    main: string
+    front: string
+    side: string
+    back?: string
+  }
+
   sizes: number[]
   description: string
 }
@@ -17,79 +26,97 @@ export type Product = {
 export const products: Product[] = [
   {
     id: 1,
-    name: 'Elegance Heel',
     slug: 'elegance-heel',
+    name: 'Elegance Heel',
     sku: 'LEV-W-001',
     price: 289,
-    image: '/images/products/vitrin/vitin.webp',
-    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'women',
     label: 'NEW ARRIVAL',
+    images: {
+      main: '/images/catalog/products/elegance-heel/main.png',
+      front: '/images/catalog/products/elegance-heel/main.png',
+      side: '/images/catalog/products/elegance-heel/main.png',
+    },
     sizes: [36, 37, 38, 39, 40],
     description: 'Elegant footwear designed with attention to every detail.',
   },
   {
     id: 2,
-    name: 'Classic Leather',
     slug: 'classic-leather',
+    name: 'Classic Leather',
     sku: 'LEV-W-002',
     price: 349,
-    image: '/images/products/vitrin/leather.webp',
-    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'women',
     label: 'BESTSELLER',
+    images: {
+      main: '/images/catalog/products/classic-leather/main.png',
+      front: '/images/catalog/products/classic-leather/main.png',
+      side: '/images/catalog/products/classic-leather/main.png',
+    },
     sizes: [36, 37, 38, 39],
     description: 'Timeless leather footwear with a refined silhouette.',
   },
   {
     id: 3,
-    name: 'Modern Silhouette',
     slug: 'modern-silhouette',
+    name: 'Modern Silhouette',
     sku: 'LEV-W-003',
     price: 259,
-    image: '/images/products/vitrin/modern.webp',
-    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'women',
     label: 'LIMITED',
+    images: {
+      main: '/images/catalog/products/modern-silhouette/main.png',
+      front: '/images/catalog/products/modern-silhouette/main.png',
+      side: '/images/catalog/products/modern-silhouette/main.png',
+    },
     sizes: [37, 38, 39, 40],
     description: 'A contemporary design for a distinctive look.',
   },
   {
     id: 4,
-    name: 'Classic Oxford',
     slug: 'classic-oxford',
+    name: 'Classic Oxford',
     sku: 'LEV-M-001',
     price: 329,
-    image: '/images/products/vitrin/oxford.webp',
-    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'men',
     label: 'NEW ARRIVAL',
+    images: {
+      main: '/images/catalog/products/classic-oxford/main.png',
+      front: '/images/catalog/products/classic-oxford/main.png',
+      side: '/images/catalog/products/classic-oxford/main.png',
+    },
     sizes: [40, 41, 42, 43, 44],
     description: 'Classic Oxford shoes combining elegance and comfort.',
   },
   {
     id: 5,
-    name: 'Urban Leather',
     slug: 'urban-leather',
+    name: 'Urban Leather',
     sku: 'LEV-M-002',
     price: 299,
-    image: '/images/products/vitrin/boots.webp',
-    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'men',
     label: 'BESTSELLER',
+    images: {
+      main: '/images/catalog/products/urban-leather/main.png',
+      front: '/images/catalog/products/urban-leather/main.png',
+      side: '/images/catalog/products/urban-leather/main.png',
+    },
     sizes: [40, 41, 42, 43],
     description: 'Versatile leather footwear for everyday style.',
   },
   {
     id: 6,
-    name: 'Essential Derby',
     slug: 'essential-derby',
+    name: 'Essential Derby',
     sku: 'LEV-M-003',
     price: 279,
-    image: '/images/products/vitrin/green.webp',
-    hoverImage: '/images/products/vitrin/vitin.webp',
     category: 'men',
     label: 'LIMITED',
+    images: {
+      main: '/images/catalog/products/essential-derby/main.png',
+      front: '/images/catalog/products/essential-derby/main.png',
+      side: '/images/catalog/products/essential-derby/main.png',
+    },
     sizes: [41, 42, 43, 44],
     description: 'A modern interpretation of the classic Derby shoe.',
   },

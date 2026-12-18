@@ -5,6 +5,7 @@ import { useRef, useLayoutEffect, type CSSProperties } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './BrandCutting.module.css'
+import { useTranslations } from 'next-intl'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,6 +19,7 @@ const DUST = Array.from({ length: 55 }, (_, i) => ({
 }))
 
 export default function BrandCutting() {
+  const t = useTranslations('BrandCutting')
   const sectionRef = useRef<HTMLElement>(null)
   const backgroundRef = useRef<HTMLDivElement>(null)
   const tableRef = useRef<HTMLDivElement>(null)
@@ -202,18 +204,13 @@ export default function BrandCutting() {
 
         {/* Текстовая композиция */}
         <div ref={contentRef} className={styles.content}>
-          <span className={styles.eyebrow}>THE ART OF PRECISION</span>
+          <span className={styles.eyebrow}>{t('eyebrow')}</span>
 
-          <h2>Every detail begins with precision.</h2>
+          <h2>{t('title')}</h2>
 
-          <p>
-            Carefully selected leather. Exact measurements. Skilled hands
-            shaping the foundation of every masterpiece.
-          </p>
+          <p>{t('description')}</p>
 
-          <span className={styles.signature}>
-            CRAFTED WITH PURPOSE · MADE TO LAST
-          </span>
+          <span className={styles.signature}>{t('signature')}</span>
         </div>
       </div>
     </section>

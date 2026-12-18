@@ -5,10 +5,12 @@ import { useRef, useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './BrandVision.module.css'
-
+import { useTranslations } from 'next-intl'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function BrandVision() {
+  const t = useTranslations('BrandVision')
+
   const sectionRef = useRef<HTMLElement | null>(null)
   const leftTextRef = useRef<HTMLDivElement | null>(null)
   const rightTextRef = useRef<HTMLDivElement | null>(null)
@@ -201,46 +203,37 @@ export default function BrandVision() {
 
         {/* Text */}
         <div ref={leftTextRef} className={styles.content}>
-          <span className={styles.eyebrow}>
-            02 / THE VISION BEHIND THE BRAND
-          </span>
+          <span className={styles.eyebrow}>{t('leftEyebrow')}</span>
 
           <h2>
-            A LEGACY OF
+            {t('leftTitle')}
             <br />
-            <em>ELEGANCE.</em>
+            <em>{t('leftHighlight')}</em>
           </h2>
 
           <div className={styles.divider} />
 
-          <p>
-            Every great creation begins with a vision. Every detail tells a
-            story.
-          </p>
+          <p>{t('leftDescription')}</p>
 
-          <span className={styles.signature}>Designed to Become Timeless.</span>
+          <span className={styles.signature}>{t('leftSignature')}</span>
         </div>
-
         <div
           ref={rightTextRef}
           className={`${styles.content} ${styles.contentRight}`}
         >
-          <span className={styles.eyebrow}>THE ART OF CREATION</span>
+          <span className={styles.eyebrow}>{t('rightEyebrow')}</span>
 
           <h2>
-            WHERE IDEAS
+            {t('rightTitle')}
             <br />
-            <em>TAKE FORM.</em>
+            <em>{t('rightHighlight')}</em>
           </h2>
 
           <div className={styles.divider} />
 
-          <p>
-            From the first sketch to the finest detail, every creation is shaped
-            by experience, imagination and a passion for craftsmanship.
-          </p>
+          <p>{t('rightDescription')}</p>
 
-          <span className={styles.signature}>Crafted with Purpose.</span>
+          <span className={styles.signature}>{t('rightSignature')}</span>
         </div>
       </div>
     </section>

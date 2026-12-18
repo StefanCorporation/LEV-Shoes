@@ -4,66 +4,73 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import { useLocale, useTranslations } from 'next-intl'
 import styles from './PromoFilm.module.css'
+
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function PromoFilm() {
+  const t = useTranslations('PromoFilm')
+  const locale = useLocale()
+const useEnglishAudio = locale !== 'ru'
+
   const sectionRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const audioRef = useRef<HTMLAudioElement>(null)
 
   const [isMuted, setIsMuted] = useState(true)
   const soundEnabledRef = useRef(false)
 
   const fadeSound = (targetVolume: number) => {
-    const video = videoRef.current
+  const media = useEnglishAudio ? audioRef.current : videoRef.current
 
-    if (!video) return
+  if (!media) return
 
-    // При включении звука снимаем muted
-    if (targetVolume > 0) {
-      video.muted = false
-    }
-
-    gsap.to(video, {
-      volume: targetVolume,
-      duration: 0.8,
-      ease: 'power2.out',
-      overwrite: true,
-      onComplete: () => {
-        if (targetVolume === 0) {
-          video.muted = true
-        }
-      },
-    })
+  if (targetVolume > 0) {
+    media.muted = false
   }
 
-  const toggleSound = () => {
-    const video = videoRef.current
+  gsap.to(media, {
+    volume: targetVolume,
+    duration: 0.8,
+    ease: 'power2.out',
+    overwrite: true,
+    onComplete: () => {
+      if (targetVolume === 0) {
+        media.muted = true
+      }
+    },
+  })
+}
 
-    if (!video) return
+ const toggleSound = () => {
+  const media = useEnglishAudio ? audioRef.current : videoRef.current
 
-    if (isMuted) {
-      soundEnabledRef.current = true
-      video.muted = false
+  if (!media) return
 
-      // Пользовательское действие разрешает звук
-      video.play().catch(() => {
-        video.muted = true
-        soundEnabledRef.current = false
-        setIsMuted(true)
-      })
+  if (isMuted) {
+    soundEnabledRef.current = true
+    if (useEnglishAudio && videoRef.current) {
+  media.currentTime = videoRef.current.currentTime
+}
+    media.muted = false
 
-      setIsMuted(false)
-      fadeSound(1)
-    } else {
+    media.play().catch(() => {
+      media.muted = true
       soundEnabledRef.current = false
-      fadeSound(0)
       setIsMuted(true)
-    }
+    })
+
+    setIsMuted(false)
+    fadeSound(1)
+  } else {
+    soundEnabledRef.current = false
+    fadeSound(0)
+    setIsMuted(true)
   }
+}
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -71,6 +78,7 @@ export default function PromoFilm() {
     const video = videoRef.current
 
     if (!section || !content || !video) return
+    if (useEnglishAudio && !audioRef.current) return
 
     const ctx = gsap.context(() => {
       // Плавное появление текста
@@ -125,48 +133,60 @@ export default function PromoFilm() {
     }, section)
 
     return () => {
-      ctx.revert()
-      gsap.killTweensOf(video)
-    }
-  }, [])
+  ctx.revert()
+  gsap.killTweensOf(video)
+  if (audioRef.current) {
+    gsap.killTweensOf(audioRef.current)
+  }
+}
+}, [useEnglishAudio])
 
   return (
     <section ref={sectionRef} className={styles.promo}>
-      <video
-        ref={videoRef}
-        className={styles.video}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-      >
-        <source src="/videos/promo/promo.mp4" type="video/mp4" />
-      </video>
+     <video
+  ref={videoRef}
+  className={styles.video}
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+>
+  <source src="/videos/promo/promo.mp4" type="video/mp4" />
+</video>
+
+{useEnglishAudio && (
+  <audio
+    ref={audioRef}
+    src="/videos/promo-language/en.mp3"
+    preload="auto"
+    loop
+  />
+)}
 
       <div className={styles.overlay} />
 
       <div ref={contentRef} className={styles.content}>
-        <span>LEV SHOES — THE ART OF CREATION</span>
+        <span>{t('eyebrow')}</span>
 
         <h2>
-          Crafted to
+          {t('title')}
           <br />
-          <em>Be Timeless.</em>
+          <em>{t('highlight')}</em>
         </h2>
 
-        <p>Every detail has its purpose.</p>
+        <p>{t('description')}</p>
       </div>
 
       <button
         type="button"
         className={styles.soundButton}
         onClick={toggleSound}
-        aria-label={isMuted ? 'Включить звук' : 'Выключить звук'}
+        aria-label={isMuted ? t('soundOn') : t('soundOff')}
         aria-pressed={!isMuted}
       >
         {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-        <span>{isMuted ? 'SOUND OFF' : 'SOUND ON'}</span>
+        <span>{isMuted ? t('soundOff') : t('soundOn')}</span>
       </button>
     </section>
   )

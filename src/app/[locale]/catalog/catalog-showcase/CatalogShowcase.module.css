@@ -1,0 +1,280 @@
+.showcase {
+  position: relative;
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.archLight {
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  width: 55%;
+  height: 70%;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(220, 170, 105, 0.2),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.productVisual {
+  position: absolute;
+  z-index: 2;
+
+  left: 50%;
+  bottom: 18%;
+
+  width: min(72%, 650px);
+  height: 68%;
+
+  transform: translateX(-50%);
+}
+
+.productImage {
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.5));
+}
+/* боковые силуэты */
+.ghost {
+  position: absolute;
+  z-index: 1;
+  bottom: 34%;
+  width: 24%;
+  height: 40%;
+  opacity: 1; /* без прозрачности */
+  filter: blur(1px) brightness(0.7) drop-shadow(0 12px 10px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.ghost img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.ghostLeft {
+  left: 7%;
+}
+
+.ghostRight {
+  right: 7%;
+}
+
+/* стрелки */
+.arrow {
+  position: absolute;
+  z-index: 4;
+  top: 38%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(198, 155, 96, 0.85);
+  border-radius: 50%;
+  background: rgba(20, 9, 5, 0.35);
+  color: #e8c99d;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.arrow:hover {
+  background: rgba(105, 38, 29, 0.7);
+  color: #fff0d2;
+}
+
+.arrowLeft {
+  left: 3%;
+}
+
+.arrowRight {
+  right: 3%;
+}
+
+/* подпись и точки */
+.productDetails {
+  position: absolute;
+  z-index: 3;
+  bottom: 2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-cormorant);
+  color: #e8c99d;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.caption h2 {
+  font-size: 26px;
+  font-weight: 400;
+  color: #f0d9b3;
+}
+
+.separator {
+  width: 1px;
+  height: 20px;
+  background: rgba(198, 155, 96, 0.7);
+}
+
+.dots {
+  display: flex;
+  gap: 14px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(198, 155, 96, 0.8);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.dotActive {
+  background: #f0d9b3;
+  border-color: #f0d9b3;
+}
+
+@media (max-width: 700px) {
+  .showcase {
+    flex: none;
+    height: 470px;
+    min-height: 470px;
+    overflow: hidden;
+  }
+
+  .archLight {
+    width: 90%;
+    height: 60%;
+  }
+
+  .productVisual {
+    left: 50%;
+    bottom: 120px;
+    width: 92%;
+    height: 250px;
+    transform: translateX(-50%);
+  }
+
+  .productImage {
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.5));
+  }
+
+  .ghost {
+    display: none;
+  }
+
+  .arrow {
+    top: 150px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .arrowLeft {
+    left: 10px;
+  }
+
+  .arrowRight {
+    right: 10px;
+  }
+
+  .productDetails {
+    bottom: 16px;
+    width: 100%;
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .caption {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .caption h2 {
+    flex-basis: 100%;
+    font-size: 22px;
+  }
+
+  .separator {
+    display: none;
+  }
+
+  .productSku {
+    font-size: 11px;
+  }
+
+  .productPrice {
+    margin-left: 0;
+    font-size: 20px;
+  }
+
+  .dots {
+    gap: 12px;
+  }
+}
+
+/* низкие телефоны (например, iPhone SE) */
+@media (max-width: 700px) and (max-height: 700px) {
+  .showcase {
+    height: 420px;
+    min-height: 420px;
+  }
+
+  .productVisual {
+    bottom: 110px;
+    height: 210px;
+  }
+
+  .arrow {
+    top: 125px;
+  }
+}
+
+@media (max-width: 700px) {
+  .catalog {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .content {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .showcase {
+    flex: none;
+    overflow: visible;
+  }
+}

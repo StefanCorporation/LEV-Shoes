@@ -4,12 +4,14 @@ import Image from 'next/image'
 import { useRef, useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import { useTranslations } from 'next-intl'
 import styles from './BrandStory.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function BrandStory() {
+  const t = useTranslations('BrandStory')
+
   const sectionRef = useRef<HTMLElement>(null)
   const backgroundRef = useRef<HTMLDivElement>(null)
   const shoemakerRef = useRef<HTMLDivElement>(null)
@@ -151,22 +153,19 @@ export default function BrandStory() {
 
         {/* Text overlay */}
         <div ref={contentRef} className={styles.content}>
-          <span className={styles.eyebrow}>01 / THE ART OF CRAFTSMANSHIP</span>
+          <span className={styles.eyebrow}>{t('eyebrow')}</span>
 
           <h2>
-            CRAFTED TO
+            {t('title')}
             <br />
-            BE <em>TIMELESS.</em>
+            {t('titleSecond')} <em>{t('highlight')}</em>
           </h2>
 
           <div className={styles.divider} />
 
-          <p>
-            True elegance is never about following trends. It is about creating
-            something that remains beautiful beyond time.
-          </p>
+          <p>{t('description')}</p>
 
-          <span className={styles.signature}>The Art of Every Step.</span>
+          <span className={styles.signature}>{t('signature')}</span>
         </div>
       </div>
     </section>

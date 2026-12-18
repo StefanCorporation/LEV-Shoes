@@ -4,12 +4,13 @@ import { useLayoutEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import { useTranslations } from 'next-intl'
 import styles from './ShoeAssembly.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function ShoeAssembly() {
+  const t = useTranslations('ShoeAssembly')
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -210,11 +211,11 @@ export default function ShoeAssembly() {
   return (
     <section ref={sectionRef} className={styles.assembly}>
       <div className={styles.intro}>
-        <span>LEV SHOES — THE ART OF CREATION</span>
+        <span>{t('introEyebrow')}</span>
         <h2>
-          The Birth of
+          {t('introTitle')}
           <br />
-          <em>A Masterpiece.</em>
+          <em>{t('introHighlight')}</em>
         </h2>
       </div>
 
@@ -276,66 +277,49 @@ export default function ShoeAssembly() {
 
       {/* 01 — FOUNDATION */}
       <div className={`${styles.details} ${styles['detail-insole']}`}>
-        <span>01 / THE FOUNDATION</span>
-        <h3>The First Layer</h3>
-        <p>
-          Every masterpiece begins with a strong foundation. Carefully selected
-          materials form the soul of every shoe.
-        </p>
+        <span>{t('insoleEyebrow')}</span>
+        <h3>{t('insoleTitle')}</h3>
+        <p>{t('insoleDescription')}</p>
       </div>
 
       {/* 02 — MATERIAL */}
       <div className={`${styles.details} ${styles['detail-top']}`}>
-        <span>02 / THE MATERIAL</span>
-        <h3>Italian Leather</h3>
-        <p>
-          Selected leather, shaped by skilled hands and transformed into
-          something timeless.
-        </p>
+        <span>{t('topEyebrow')}</span>
+        <h3>{t('topTitle')}</h3>
+        <p>{t('topDescription')}</p>
       </div>
 
       {/* 03 — STRUCTURE */}
       <div className={`${styles.details} ${styles['detail-sole']}`}>
-        <span>03 / THE STRUCTURE</span>
-        <h3>The Foundation Below</h3>
-        <p>
-          A carefully crafted sole provides stability, durability and comfort
-          with every step.
-        </p>
+        <span>{t('soleEyebrow')}</span>
+        <h3>{t('soleTitle')}</h3>
+        <p>{t('soleDescription')}</p>
       </div>
 
       {/* 04 — BALANCE */}
       <div className={`${styles.details} ${styles['detail-heel']}`}>
-        <span>04 / THE BALANCE</span>
-        <h3>Perfect Balance</h3>
-        <p>
-          Every curve and proportion is shaped to create elegance, stability and
-          confidence.
-        </p>
+        <span>{t('heelEyebrow')}</span>
+        <h3>{t('heelTitle')}</h3>
+        <p>{t('heelDescription')}</p>
       </div>
 
       {/* 05 — SIGNATURE */}
       <div className={`${styles.details} ${styles['detail-lion']}`}>
-        <span>05 / THE SIGNATURE</span>
-        <h3>The Mark of LEV</h3>
-        <p>
-          The golden lion represents strength, character and the identity of LEV
-          Shoes.
-        </p>
+        <span>{t('lionEyebrow')}</span>
+        <h3>{t('lionTitle')}</h3>
+        <p>{t('lionDescription')}</p>
       </div>
 
       {/* 06 — MASTERPIECE */}
       <div className={`${styles.details} ${styles['detail-final']}`}>
-        <span>06 / THE MASTERPIECE</span>
-        <h3>Crafted to Be Timeless</h3>
-        <p>
-          Every element comes together to create a masterpiece made to last.
-        </p>
+        <span>{t('finalEyebrow')}</span>
+        <h3>{t('finalTitle')}</h3>
+        <p>{t('finalDescription')}</p>
       </div>
 
       <div className={styles.bottomNote}>
-        <span>LEV SHOES</span>
-        <p>THE ART OF CREATION</p>
+        <span>{t('brand')}</span>
+        <p>{t('bottomNote')}</p>
       </div>
     </section>
   )

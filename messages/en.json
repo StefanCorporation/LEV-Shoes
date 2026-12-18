@@ -15,34 +15,61 @@
   },
   "Collection": {
     "eyebrow": "OUR COLLECTION",
-    "title": "CRAFTED TO BE TIMELESS",
+    "title": "CRAFTED TO BE",
+    "highlight": "TIMELESS",
     "description": "A perfect balance of elegance, craftsmanship and character.",
     "discover": "EXPLORE COLLECTION"
   },
   "BrandStory": {
-    "eyebrow": "OUR STORY",
-    "title": "CRAFTED TO BE TIMELESS",
-    "description": "Every pair tells a story of dedication, precision and passion.",
-    "highlight": "Made by hand. Made to last."
+    "eyebrow": "01 / THE ART OF CRAFTSMANSHIP",
+    "title": "CRAFTED TO",
+    "titleSecond": "BE",
+    "highlight": "TIMELESS.",
+    "description": "True elegance is never about following trends. It is about creating something that remains beautiful beyond time.",
+    "signature": "The Art of Every Step."
   },
   "BrandVision": {
-    "eyebrow": "OUR PHILOSOPHY",
-    "title": "WHERE IDEAS TAKE FORM",
-    "description": "Where imagination meets craftsmanship, every detail has a purpose."
+    "leftEyebrow": "02 / THE VISION BEHIND THE BRAND",
+    "leftTitle": "A LEGACY OF",
+    "leftHighlight": "ELEGANCE.",
+    "leftDescription": "Every great creation begins with a vision. Every detail tells a story.",
+    "leftSignature": "Designed to Become Timeless.",
+    "rightEyebrow": "THE ART OF CREATION",
+    "rightTitle": "WHERE IDEAS",
+    "rightHighlight": "TAKE FORM.",
+    "rightDescription": "From the first sketch to the finest detail, every creation is shaped by experience, imagination and a passion for craftsmanship.",
+    "rightSignature": "Crafted with Purpose."
   },
   "BrandCutting": {
-    "eyebrow": "THE ART OF MAKING",
-    "title": "PRECISION IN EVERY DETAIL",
-    "description": "Carefully selected materials meet the hands of skilled artisans."
+    "eyebrow": "THE ART OF PRECISION",
+    "title": "Every detail begins with precision.",
+    "description": "Carefully selected leather. Exact measurements. Skilled hands shaping the foundation of every masterpiece.",
+    "signature": "CRAFTED WITH PURPOSE · MADE TO LAST"
   },
   "ShoeAssembly": {
-    "eyebrow": "THE MAKING OF A MASTERPIECE",
-    "title": "EVERY DETAIL MATTERS",
-    "insole": "A foundation of comfort and quality.",
-    "leather": "Selected natural leather, shaped with precision.",
-    "sole": "A strong foundation for every step.",
-    "heel": "Designed for balance, elegance and confidence.",
-    "lion": "The signature of LEV Shoes."
+    "introEyebrow": "LEV SHOES — THE ART OF CREATION",
+    "introTitle": "The Birth of",
+    "introHighlight": "A Masterpiece.",
+    "insoleEyebrow": "01 / THE FOUNDATION",
+    "insoleTitle": "The First Layer",
+    "insoleDescription": "Every masterpiece begins with a strong foundation. Carefully selected materials form the soul of every shoe.",
+    "topEyebrow": "02 / THE MATERIAL",
+    "topTitle": "Italian Leather",
+    "topDescription": "Selected leather, shaped by skilled hands and transformed into something timeless.",
+    "soleEyebrow": "03 / THE STRUCTURE",
+    "soleTitle": "The Foundation Below",
+    "soleDescription": "A carefully crafted sole provides stability, durability and comfort with every step.",
+    "heelEyebrow": "04 / THE BALANCE",
+    "heelTitle": "Perfect Balance",
+    "heelDescription": "Every curve and proportion is shaped to create elegance, stability and confidence.",
+    "lionEyebrow": "05 / THE SIGNATURE",
+    "lionTitle": "The Mark of LEV",
+    "lionDescription": "The golden lion represents strength, character and the identity of LEV Shoes.",
+    "finalEyebrow": "06 / THE MASTERPIECE",
+    "finalTitle": "Crafted to Be Timeless",
+    "finalDescription": "Every element comes together to create a masterpiece made to last.",
+    "brand": "LEV SHOES",
+    "bottomNote": "THE ART OF CREATION"
   },
   "FeaturedCollection": {
     "eyebrow": "THE COLLECTION",
@@ -50,14 +77,18 @@
     "all": "ALL",
     "women": "WOMEN",
     "men": "MEN",
-    "viewAll": "VIEW ALL PRODUCTS"
+    "viewAll": "VIEW ALL PRODUCTS",
+    "viewProduct": "VIEW PRODUCT",
+    "viewMap": "VIEW ON MAP"
   },
-  "Footer": {
-    "tagline": "CRAFTED WITH PURPOSE. DESIGNED TO LAST.",
-    "navigation": "NAVIGATION",
-    "contact": "CONTACT",
-    "rights": "ALL RIGHTS RESERVED."
-  },
+"Footer": {
+  "tagline": "CRAFTED WITH PURPOSE. DESIGNED TO LAST.",
+  "navigation": "NAVIGATION",
+  "contact": "CONTACT",
+  "rights": "ALL RIGHTS RESERVED.",
+  "craft": "GEORGIAN CRAFT",
+  "viewMap": "VIEW ON MAP"
+},
   "Catalog": {
     "backHome": "BACK TO HOME",
     "eyebrow": "LEV SHOES — COLLECTION",
@@ -77,5 +108,13 @@
     "addToBag": "ADD TO BAG",
     "selectSize": "Please select a size first.",
     "addedToBag": "added to bag."
+  },
+  "PromoFilm": {
+    "eyebrow": "LEV SHOES — THE ART OF CREATION",
+    "title": "Crafted to",
+    "highlight": "Be Timeless.",
+    "description": "Every detail has its purpose.",
+    "soundOn": "SOUND ON",
+    "soundOff": "SOUND OFF"
   }
 }

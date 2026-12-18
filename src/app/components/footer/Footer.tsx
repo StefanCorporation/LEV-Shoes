@@ -6,11 +6,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import styles from './Footer.module.css'
 
 export default function Footer() {
+  const t = useTranslations('Footer')
+  const nav = useTranslations('Navigation')
+
   const footerRef = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -90,23 +94,19 @@ export default function Footer() {
             LEV <span>SHOES</span>
           </h2>
 
-          <p>
-            Crafted with purpose.
-            <br />
-            Created to be timeless.
-          </p>
+          <p>{t('tagline')}</p>
         </div>
 
         <div className={styles.navigation}>
-          <span className={styles.label}>EXPLORE</span>
-          <Link href="/">Home</Link>
-          <Link href="/catalog">Collection</Link>
-          <Link href="/#story">Our Story</Link>
-          <Link href="/#contact">Contact</Link>
+          <span className={styles.label}>{t('navigation')}</span>
+          <Link href="/">{nav('home')}</Link>
+          <Link href="/catalog">{nav('collection')}</Link>
+          <Link href="/#story">{nav('ourStory')}</Link>
+          <Link href="/#contact">{nav('contact')}</Link>
         </div>
 
         <div className={styles.contacts}>
-          <span className={styles.label}>GET IN TOUCH</span>
+          <span className={styles.label}>{t('contact')}</span>
           <a href="mailto:info@levshoes.ge">info@levshoes.ge</a>
           <a href="tel:+995000000000">+995 000 00 00 00</a>
           <p>Tbilisi, Georgia</p>
@@ -125,17 +125,17 @@ export default function Footer() {
             rel="noopener noreferrer"
             className={styles.mapLink}
           >
-            VIEW ON MAP
+            {t('viewMap')}
           </a>
         </div>
       </div>
 
       <div className={styles.bottom}>
         <span>
-          © 2026 LEV SHOES. ALL RIGHTS RESERVED.{' '}
+          © 2026 LEV SHOES. {t('rights')}
           <a href="https://github.com/StefanCorporation">StefanCorporation</a>
         </span>
-        <span>GEORGIAN CRAFT</span>
+        <span>{t('craft')}</span>
       </div>
     </footer>
   )
