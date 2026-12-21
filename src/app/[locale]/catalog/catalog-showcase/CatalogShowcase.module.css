@@ -161,6 +161,101 @@
   border-color: #f0d9b3;
 }
 
+.productVisual {
+  cursor: pointer;
+}
+
+/* подсказка при наведении (только там, где есть мышь) */
+.hoverHint {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translate(-50%, 8px);
+  padding: 7px 16px;
+  border: 1px solid rgba(198, 155, 96, 0.8);
+  background: rgba(20, 9, 5, 0.75);
+  color: #f0d9b3;
+  font-family: var(--font-cormorant);
+  font-size: 12px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.productImage {
+  transition: filter 0.4s ease;
+}
+
+/* кнопка под названием */
+.lineBreak {
+  display: none;
+}
+
+.detailsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  padding: 7px 16px 7px 18px;
+  border: 1px solid rgba(198, 155, 96, 0.75);
+  background: linear-gradient(
+    180deg,
+    rgba(198, 155, 96, 0.12),
+    rgba(198, 155, 96, 0.04)
+  );
+  color: #f0d9b3;
+  font-family: var(--font-cormorant);
+  font-size: 12px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 50%,
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 50%
+  );
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.detailsButton svg {
+  transition: transform 0.3s ease;
+}
+
+.detailsButton:hover {
+  background: linear-gradient(180deg, #7a2620, #561912);
+  color: #fff0d2;
+}
+
+.detailsButton:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.detailsButton:focus-visible {
+  outline: 1px solid #f0d9b3;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .productVisual:hover .hoverHint,
+  .productVisual:focus-visible .hoverHint {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .productVisual:hover .productImage {
+    filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.5))
+      drop-shadow(0 0 22px rgba(220, 170, 105, 0.35));
+  }
+}
+
 @media (max-width: 700px) {
   .showcase {
     flex: none;
@@ -241,6 +336,16 @@
 
   .dots {
     gap: 12px;
+  }
+
+  .lineBreak {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .detailsButton {
+    margin: 6px 0 0;
   }
 }
 

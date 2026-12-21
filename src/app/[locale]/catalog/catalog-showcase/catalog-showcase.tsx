@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Product } from '@/app/data/products'
 import styles from './CatalogShowcase.module.css'
 
@@ -9,6 +9,7 @@ type CatalogShowcaseProps = {
   products: Product[]
   product: Product
   onSelect: (product: Product) => void
+  onOpen?: () => void
 }
 
 const DOTS = 5
@@ -17,6 +18,7 @@ export default function CatalogShowcase({
   products,
   product,
   onSelect,
+  onOpen,
 }: CatalogShowcaseProps) {
   const total = products.length
   const index = Math.max(
@@ -76,7 +78,14 @@ export default function CatalogShowcase({
         </>
       )}
 
-      <div className={styles.productVisual}>
+      <div
+        className={styles.productVisual}
+        onClick={onOpen}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onOpen?.()}
+        aria-label="View details"
+      >
         <Image
           key={product.id}
           src={product.images.main}
@@ -94,6 +103,17 @@ export default function CatalogShowcase({
           <span className={styles.separator} aria-hidden="true" />
           <span className={styles.productSku}>{product.sku}</span>
           <span className={styles.productPrice}>₾{product.price}</span>
+
+          <span className={styles.lineBreak} aria-hidden="true" />
+
+          <button
+            type="button"
+            className={styles.detailsButton}
+            onClick={onOpen}
+          >
+            <span>DETAILS</span>
+            <ArrowUpRight size={14} strokeWidth={1.4} />
+          </button>
         </div>
 
         {total > 1 && (

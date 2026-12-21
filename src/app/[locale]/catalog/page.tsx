@@ -1,34 +1,35 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from '@/i18n/navigation'
 import { ShoppingBag } from 'lucide-react'
 import { products } from '@/app/data/products'
+import type { Category } from '@/app/data/products'
 import CatalogShowcase from './catalog-showcase/catalog-showcase'
 import CatalogCarousel from './catalog-carousel/catalog-carousel'
-import CategoryFilter from './category-filter/category-filter' // <-- 1. новый импорт
+import CategoryFilter from './category-filter/category-filter'
+import ProductModal from './product-modal/product-modal'
 import styles from './Catalog.module.css'
-import type { Category } from '@/app/data/products'
 
 export default function CatalogPage() {
   const [activeProduct, setActiveProduct] = useState(products[0])
-
   const [activeCategory, setActiveCategory] = useState<'all' | Category>('all')
+  const [detailsOpen, setDetailsOpen] = useState(false)
 
-  const filteredProducts =
-    activeCategory === 'all'
+  const closeDetails = useCallback(() => setDetailsOpen(false), [])
+
+  const getByCategory = (category: 'all' | Category) =>
+    category === 'all'
       ? products
-      : products.filter((product) => product.category === activeCategory)
+      : products.filter((product) => product.category === category)
+
+  const filteredProducts = getByCategory(activeCategory)
 
   const handleCategoryChange = (category: 'all' | Category) => {
     setActiveCategory(category)
 
-    const nextProducts =
-      category === 'all'
-        ? products
-        : products.filter((product) => product.category === category)
-
-    setActiveProduct(nextProducts[0])
+    const next = getByCategory(category)
+    if (next.length > 0) setActiveProduct(next[0])
   }
 
   return (
@@ -87,29 +88,37 @@ export default function CatalogPage() {
             products={filteredProducts}
             product={activeProduct}
             onSelect={setActiveProduct}
+            onOpen={() => setDetailsOpen(true)}
           />
 
-          {/* 2. старый <div className={styles.categoryFilter}> с тремя кнопками заменён одной строкой */}
           <CategoryFilter
             value={activeCategory}
             onChange={handleCategoryChange}
           />
+
+          <div
+            style={{ display: 'contents' }}
+            onClickCapture={(e) => {
+              const slide = (e.target as HTMLElement).closest('.swiper-slide')
+              if (slide?.classList.contains('swiper-slide-active')) {
+                setDetailsOpen(true)
+              }
+            }}
+          ></div>
 
           <CatalogCarousel
             products={filteredProducts}
             activeProduct={activeProduct}
             onSelect={setActiveProduct}
           />
-
-          <div className={styles.scrollHint}>
-            <span>SCROLL TO DISCOVER</span>
-            <div className={styles.scrollLine}>
-              <div className={styles.scrollLineInner} />
-            </div>
-            <span className={styles.scrollArrow}>↓</span>
-          </div>
         </section>
       </div>
+
+      <ProductModal
+        product={activeProduct}
+        open={detailsOpen}
+        onClose={closeDetails}
+      />
     </main>
   )
 }
