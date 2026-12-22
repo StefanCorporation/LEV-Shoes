@@ -1,6 +1,6 @@
 import Hero from '@/app/components/hero/Hero'
 import Collection from '@/app/components/collection/Collection'
-import FeaturedCollection from '@/app/components/featuredCollection/FeaturedCollection'
+import Lookbook from '../components/lookbook/Lookbook'
 import Preloader from '@/app/components/preloader/Preloader'
 import BrandStory from '@/app/components/brand-story/BrandStory'
 import BrandVision from '@/app/components/brand-vision/BrandVision'
@@ -15,7 +15,7 @@ export default function Home() {
       <Preloader />
       <Hero />
       <Collection />
-      <FeaturedCollection />
+      <Lookbook />
       <BrandStory />
       <BrandVision />
       <BrandCutting />

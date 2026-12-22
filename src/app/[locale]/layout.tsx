@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
-
+import MusicPlayer from '../components/music-player/MusicPlayer'
 import { routing } from '@/i18n/routing'
 import SmoothScroll from '../components/smooth-scroll/SmoothScroll'
 
@@ -99,6 +99,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider messages={messages}>
           <SmoothScroll />
           {children}
+          <MusicPlayer />
         </NextIntlClientProvider>
       </body>
     </html>

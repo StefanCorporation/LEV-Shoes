@@ -1,19 +1,18 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLocale, useTranslations } from 'next-intl'
 import styles from './PromoFilm.module.css'
 
-
 gsap.registerPlugin(ScrollTrigger)
 
 export default function PromoFilm() {
   const t = useTranslations('PromoFilm')
   const locale = useLocale()
-const useEnglishAudio = locale !== 'ru'
+  const useEnglishAudio = locale !== 'ru'
 
   const sectionRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -23,65 +22,70 @@ const useEnglishAudio = locale !== 'ru'
   const [isMuted, setIsMuted] = useState(true)
   const soundEnabledRef = useRef(false)
 
-  const fadeSound = (targetVolume: number) => {
-  const media = useEnglishAudio ? audioRef.current : videoRef.current
+  const fadeSound = useCallback(
+    (targetVolume: number) => {
+      const media = useEnglishAudio ? audioRef.current : videoRef.current
 
-  if (!media) return
+      if (!media) return
 
-  if (targetVolume > 0) {
-    media.muted = false
-  }
-
-  gsap.to(media, {
-    volume: targetVolume,
-    duration: 0.8,
-    ease: 'power2.out',
-    overwrite: true,
-    onComplete: () => {
-      if (targetVolume === 0) {
-        media.muted = true
+      if (targetVolume > 0) {
+        media.muted = false
       }
+
+      gsap.to(media, {
+        volume: targetVolume,
+        duration: 0.8,
+        ease: 'power2.out',
+        overwrite: true,
+        onComplete: () => {
+          if (targetVolume === 0) {
+            media.muted = true
+          }
+        },
+      })
     },
-  })
-}
+    [useEnglishAudio],
+  )
 
- const toggleSound = () => {
-  const media = useEnglishAudio ? audioRef.current : videoRef.current
+  const toggleSound = () => {
+    const media = useEnglishAudio ? audioRef.current : videoRef.current
 
-  if (!media) return
+    if (!media) return
 
-  if (isMuted) {
-    soundEnabledRef.current = true
-    if (useEnglishAudio && videoRef.current) {
-  media.currentTime = videoRef.current.currentTime
-}
-    media.muted = false
+    if (isMuted) {
+      soundEnabledRef.current = true
 
-    media.play().catch(() => {
-      media.muted = true
+      if (useEnglishAudio && videoRef.current) {
+        media.currentTime = videoRef.current.currentTime
+      }
+
+      media.muted = false
+
+      media.play().catch(() => {
+        media.muted = true
+        soundEnabledRef.current = false
+        setIsMuted(true)
+      })
+
+      setIsMuted(false)
+      fadeSound(1)
+    } else {
       soundEnabledRef.current = false
+      fadeSound(0)
       setIsMuted(true)
-    })
-
-    setIsMuted(false)
-    fadeSound(1)
-  } else {
-    soundEnabledRef.current = false
-    fadeSound(0)
-    setIsMuted(true)
+    }
   }
-}
 
   useLayoutEffect(() => {
     const section = sectionRef.current
     const content = contentRef.current
     const video = videoRef.current
+    const audio = audioRef.current
 
     if (!section || !content || !video) return
-    if (useEnglishAudio && !audioRef.current) return
+    if (useEnglishAudio && !audio) return
 
     const ctx = gsap.context(() => {
-      // Плавное появление текста
       gsap.fromTo(
         content,
         {
@@ -100,13 +104,18 @@ const useEnglishAudio = locale !== 'ru'
         },
       )
 
-      // Автоматическое управление звуком
       ScrollTrigger.create({
         trigger: section,
         start: 'top 70%',
         end: 'bottom 30%',
 
         onEnter: () => {
+          window.dispatchEvent(
+            new CustomEvent('lev:promo-active', {
+              detail: true,
+            }),
+          )
+
           if (soundEnabledRef.current) {
             setIsMuted(false)
             fadeSound(1)
@@ -114,6 +123,12 @@ const useEnglishAudio = locale !== 'ru'
         },
 
         onEnterBack: () => {
+          window.dispatchEvent(
+            new CustomEvent('lev:promo-active', {
+              detail: true,
+            }),
+          )
+
           if (soundEnabledRef.current) {
             setIsMuted(false)
             fadeSound(1)
@@ -121,11 +136,23 @@ const useEnglishAudio = locale !== 'ru'
         },
 
         onLeave: () => {
+          window.dispatchEvent(
+            new CustomEvent('lev:promo-active', {
+              detail: false,
+            }),
+          )
+
           fadeSound(0)
           setIsMuted(true)
         },
 
         onLeaveBack: () => {
+          window.dispatchEvent(
+            new CustomEvent('lev:promo-active', {
+              detail: false,
+            }),
+          )
+
           fadeSound(0)
           setIsMuted(true)
         },
@@ -133,36 +160,38 @@ const useEnglishAudio = locale !== 'ru'
     }, section)
 
     return () => {
-  ctx.revert()
-  gsap.killTweensOf(video)
-  if (audioRef.current) {
-    gsap.killTweensOf(audioRef.current)
-  }
-}
-}, [useEnglishAudio])
+      ctx.revert()
+
+      gsap.killTweensOf(video)
+
+      if (audio) {
+        gsap.killTweensOf(audio)
+      }
+    }
+  }, [useEnglishAudio, fadeSound])
 
   return (
     <section ref={sectionRef} className={styles.promo}>
-     <video
-  ref={videoRef}
-  className={styles.video}
-  autoPlay
-  muted
-  loop
-  playsInline
-  preload="auto"
->
-  <source src="/videos/promo/promo.mp4" type="video/mp4" />
-</video>
+      <video
+        ref={videoRef}
+        className={styles.video}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+      >
+        <source src="/videos/promo/promo.mp4" type="video/mp4" />
+      </video>
 
-{useEnglishAudio && (
-  <audio
-    ref={audioRef}
-    src="/videos/promo-language/en.mp3"
-    preload="auto"
-    loop
-  />
-)}
+      {useEnglishAudio && (
+        <audio
+          ref={audioRef}
+          src="/videos/promo-language/en.mp3"
+          preload="auto"
+          loop
+        />
+      )}
 
       <div className={styles.overlay} />
 

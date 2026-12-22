@@ -81,14 +81,14 @@
     "viewProduct": "VIEW PRODUCT",
     "viewMap": "VIEW ON MAP"
   },
-"Footer": {
-  "tagline": "CRAFTED WITH PURPOSE. DESIGNED TO LAST.",
-  "navigation": "NAVIGATION",
-  "contact": "CONTACT",
-  "rights": "ALL RIGHTS RESERVED.",
-  "craft": "GEORGIAN CRAFT",
-  "viewMap": "VIEW ON MAP"
-},
+  "Footer": {
+    "tagline": "CRAFTED WITH PURPOSE. DESIGNED TO LAST.",
+    "navigation": "NAVIGATION",
+    "contact": "CONTACT",
+    "rights": "ALL RIGHTS RESERVED.",
+    "craft": "GEORGIAN CRAFT",
+    "viewMap": "VIEW ON MAP"
+  },
   "Catalog": {
     "backHome": "BACK TO HOME",
     "eyebrow": "LEV SHOES — COLLECTION",
@@ -116,5 +116,49 @@
     "description": "Every detail has its purpose.",
     "soundOn": "SOUND ON",
     "soundOff": "SOUND OFF"
+  },
+  "CatalogPage": {
+    "eyebrow": "THE ART OF ITALIAN CRAFTSMANSHIP",
+    "title": "THE COLLECTION",
+    "subtitle": "Elegance in every step",
+    "scrollHint": "SCROLL TO DISCOVER",
+    "details": "DETAILS",
+    "viewDetails": "View details",
+    "previous": "Previous product",
+    "next": "Next product"
+  },
+  "ProductModal": {
+    "close": "Close",
+    "availableSizes": "Available sizes:",
+    "selectSize": "Select a size",
+    "addToBag": "Add to bag"
+  },
+  "Products": {
+    "elegance-heel": {
+      "description": "Elegant footwear designed with attention to every detail."
+    },
+    "classic-leather": {
+      "description": "Timeless leather footwear with a refined silhouette."
+    },
+    "modern-silhouette": {
+      "description": "A contemporary design for a distinctive look."
+    },
+    "classic-oxford": {
+      "description": "Classic Oxford shoes combining elegance and comfort."
+    },
+    "urban-leather": {
+      "description": "Versatile leather footwear for everyday style."
+    },
+    "essential-derby": {
+      "description": "A modern interpretation of the classic Derby shoe."
+    }
+  },
+  "Lookbook": {
+    "eyebrow": "THE LOOKBOOK",
+    "issue": "ISSUE Nº 26",
+    "view": "VIEW DETAILS",
+    "ctaEyebrow": "THE FULL COLLECTION",
+    "ctaTitle": "Find your perfect pair",
+    "ctaButton": "ENTER THE COLLECTION"
   }
 }

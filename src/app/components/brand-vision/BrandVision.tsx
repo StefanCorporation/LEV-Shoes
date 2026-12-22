@@ -66,6 +66,38 @@ export default function BrandVision() {
           pin: true,
           scrub: 1.2,
           invalidateOnRefresh: true,
+
+          onEnter: () => {
+            window.dispatchEvent(
+              new CustomEvent('lev:workshop-sounds', {
+                detail: ['/sounds/cloth-cutting.mp3'],
+              }),
+            )
+          },
+
+          onEnterBack: () => {
+            window.dispatchEvent(
+              new CustomEvent('lev:workshop-sounds', {
+                detail: ['/sounds/cloth-cutting.mp3'],
+              }),
+            )
+          },
+
+          onLeave: () => {
+            window.dispatchEvent(
+              new CustomEvent('lev:workshop-sounds', {
+                detail: [],
+              }),
+            )
+          },
+
+          onLeaveBack: () => {
+            window.dispatchEvent(
+              new CustomEvent('lev:workshop-sounds', {
+                detail: [],
+              }),
+            )
+          },
         },
       })
 

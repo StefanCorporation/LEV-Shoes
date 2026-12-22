@@ -54,6 +54,44 @@ export default function BrandCutting() {
           scrub: 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+
+          onEnter: () => {
+            window.dispatchEvent(
+              new CustomEvent('lev:workshop-sounds', {
+                detail: [
+                  '/sounds/cutting.mp3',
+                  '/sounds/sewiingmachinesound.mp3',
+                ],
+              }),
+            )
+          },
+
+          onEnterBack: () => {
+            window.dispatchEvent(
+              new CustomEvent('lev:workshop-sounds', {
+                detail: [
+                  '/sounds/cutting.mp3',
+                  '/sounds/sewiingmachinesound.mp3',
+                ],
+              }),
+            )
+          },
+
+          onLeave: () => {
+            window.dispatchEvent(
+              new CustomEvent('lev:workshop-sounds', {
+                detail: [],
+              }),
+            )
+          },
+
+          onLeaveBack: () => {
+            window.dispatchEvent(
+              new CustomEvent('lev:workshop-sounds', {
+                detail: [],
+              }),
+            )
+          },
         },
       })
 

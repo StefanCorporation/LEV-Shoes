@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { ShoppingBag, X } from 'lucide-react'
 import type { Product as BaseProduct } from '@/app/data/products'
 import styles from './product-modal.module.css'
@@ -35,8 +36,16 @@ export default function ProductModal({ product, open, onClose }: Props) {
 }
 
 function ProductModalContent({ product, open, onClose }: Props) {
+  const t = useTranslations('ProductModal')
+  const tp = useTranslations('Products')
+
   const [size, setSize] = useState<number | null>(null)
   const [zoomed, setZoomed] = useState(false)
+
+  // перевод описания по slug, а если его нет в messages, берём текст из products.ts
+  const description = tp.has(`${product.slug}.description`)
+    ? tp(`${product.slug}.description`)
+    : product.description
 
   // сброс при закрытии делаем в обработчике, а не в эффекте
   const handleClose = () => {
@@ -87,7 +96,7 @@ function ProductModalContent({ product, open, onClose }: Props) {
           type="button"
           className={styles.close}
           onClick={handleClose}
-          aria-label="Close"
+          aria-label={t('close')}
         >
           <X size={18} strokeWidth={1.4} />
         </button>
@@ -97,7 +106,7 @@ function ProductModalContent({ product, open, onClose }: Props) {
           onClick={() => setZoomed((z) => !z)}
         >
           <Image
-            src={product.images.main} // <-- подставь своё поле картинки, как в CatalogShowcase
+            src={product.images.main}
             alt={product.name}
             fill
             sizes="(max-width: 700px) 100vw, 420px"
@@ -112,9 +121,7 @@ function ProductModalContent({ product, open, onClose }: Props) {
           </div>
           <span className={styles.sku}>{product.sku}</span>
 
-          {product.description && (
-            <p className={styles.description}>{product.description}</p>
-          )}
+          {description && <p className={styles.description}>{description}</p>}
 
           {product.specs && product.specs.length > 0 && (
             <dl className={styles.specs}>
@@ -127,7 +134,7 @@ function ProductModalContent({ product, open, onClose }: Props) {
             </dl>
           )}
 
-          <p className={styles.sizesLabel}>Available sizes:</p>
+          <p className={styles.sizesLabel}>{t('availableSizes')}</p>
           <div className={styles.sizes}>
             {sizes.map((s) => (
               <button
@@ -152,7 +159,7 @@ function ProductModalContent({ product, open, onClose }: Props) {
             }}
           >
             <ShoppingBag size={17} strokeWidth={1.4} />
-            {size === null ? 'Select a size' : 'Add to bag'}
+            {size === null ? t('selectSize') : t('addToBag')}
           </button>
         </div>
       </aside>

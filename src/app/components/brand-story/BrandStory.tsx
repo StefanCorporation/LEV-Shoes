@@ -48,6 +48,38 @@ export default function BrandStory() {
             scrub: 1,
             pin: true,
             anticipatePin: 1,
+
+            onEnter: () => {
+              window.dispatchEvent(
+                new CustomEvent('lev:workshop-sounds', {
+                  detail: ['/sounds/hammer.mp3'],
+                }),
+              )
+            },
+
+            onEnterBack: () => {
+              window.dispatchEvent(
+                new CustomEvent('lev:workshop-sounds', {
+                  detail: ['/sounds/hammer.mp3'],
+                }),
+              )
+            },
+
+            onLeave: () => {
+              window.dispatchEvent(
+                new CustomEvent('lev:workshop-sounds', {
+                  detail: [],
+                }),
+              )
+            },
+
+            onLeaveBack: () => {
+              window.dispatchEvent(
+                new CustomEvent('lev:workshop-sounds', {
+                  detail: [],
+                }),
+              )
+            },
           },
         })
 

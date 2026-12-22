@@ -383,3 +383,67 @@
     overflow: visible;
   }
 }
+
+/* свайп: вертикальную прокрутку страницы браузер оставляет себе */
+.showcase {
+  touch-action: pan-y;
+}
+
+/* появление главной туфли */
+@keyframes enterNext {
+  from {
+    opacity: 0;
+    transform: translateX(70px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes enterPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-70px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.enterNext {
+  animation: enterNext 0.55s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+.enterPrev {
+  animation: enterPrev 0.55s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+/* боковые туфли и подпись проявляются мягко */
+@keyframes softIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ghostImage {
+  animation: softIn 0.6s ease both;
+}
+
+.caption {
+  animation: softIn 0.5s ease both;
+}
+
+/* тем, у кого отключены анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+  .enterNext,
+  .enterPrev,
+  .ghostImage,
+  .caption {
+    animation: none;
+  }
+}

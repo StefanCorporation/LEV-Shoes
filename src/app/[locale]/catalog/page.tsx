@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { ShoppingBag } from 'lucide-react'
 import { products } from '@/app/data/products'
@@ -9,9 +10,13 @@ import CatalogShowcase from './catalog-showcase/catalog-showcase'
 import CatalogCarousel from './catalog-carousel/catalog-carousel'
 import CategoryFilter from './category-filter/category-filter'
 import ProductModal from './product-modal/product-modal'
+import LanguageSwitcher from './language-switcher/language-switcher'
 import styles from './Catalog.module.css'
 
 export default function CatalogPage() {
+  const nav = useTranslations('Navigation')
+  const t = useTranslations('CatalogPage')
+
   const [activeProduct, setActiveProduct] = useState(products[0])
   const [activeCategory, setActiveCategory] = useState<'all' | Category>('all')
   const [detailsOpen, setDetailsOpen] = useState(false)
@@ -39,12 +44,10 @@ export default function CatalogPage() {
       <div className={styles.content}>
         <header className={styles.header}>
           <div className={`${styles.side} ${styles.sideLeft}`}>
-            <div className={styles.languages}>
-              <span className={styles.langActive}>EN</span>
-              <span>KA</span>
-              <span>RU</span>
-              <span>HY</span>
-            </div>
+            <LanguageSwitcher
+              className={styles.languages}
+              activeClassName={styles.langActive}
+            />
             <i className={styles.ornament} aria-hidden="true" />
           </div>
 
@@ -59,10 +62,10 @@ export default function CatalogPage() {
               aria-hidden="true"
             />
             <nav className={styles.navigation}>
-              <Link href="/">HOME</Link>
-              <Link href="/catalog">COLLECTION</Link>
-              <Link href="/#brand-story">OUR STORY</Link>
-              <Link href="/#contact">CONTACT</Link>
+              <Link href="/">{nav('home')}</Link>
+              <Link href="/catalog">{nav('collection')}</Link>
+              <Link href="/#brand-story">{nav('ourStory')}</Link>
+              <Link href="/#contact">{nav('contact')}</Link>
 
               <Link
                 href="/cart"
@@ -77,11 +80,9 @@ export default function CatalogPage() {
 
         <section className={styles.showcase}>
           <div className={styles.showcaseHeading}>
-            <span className={styles.eyebrow}>
-              THE ART OF ITALIAN CRAFTSMANSHIP
-            </span>
-            <h1>THE COLLECTION</h1>
-            <p>Elegance in every step</p>
+            <span className={styles.eyebrow}>{t('eyebrow')}</span>
+            <h1>{t('title')}</h1>
+            <p>{t('subtitle')}</p>
           </div>
 
           <CatalogShowcase
@@ -104,13 +105,21 @@ export default function CatalogPage() {
                 setDetailsOpen(true)
               }
             }}
-          ></div>
+          >
+            <CatalogCarousel
+              products={filteredProducts}
+              activeProduct={activeProduct}
+              onSelect={setActiveProduct}
+            />
+          </div>
 
-          <CatalogCarousel
-            products={filteredProducts}
-            activeProduct={activeProduct}
-            onSelect={setActiveProduct}
-          />
+          <div className={styles.scrollHint}>
+            <span>{t('scrollHint')}</span>
+            <div className={styles.scrollLine}>
+              <div className={styles.scrollLineInner} />
+            </div>
+            <span className={styles.scrollArrow}>↓</span>
+          </div>
         </section>
       </div>
 
